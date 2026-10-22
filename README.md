@@ -1,0 +1,25 @@
+<p align="center">
+  <img src="assets/branding/banner.png" alt="Grimoire" />
+</p>
+
+# Grimoire
+
+**Le réseau social qui s'adapte à ses utilisateurs, et non l'inverse.**
+
+*Simple by default. Powerful by choice. Freedom by design.*
+
+Grimoire est un projet de réseau social open source où chacun garde la main sur ce qu'il voit, sur la façon dont il le voit et sur ses données. Il est développé dans le cadre de l'End of Study Project (ESP) d'Epitech.
+
+> **Statut : phase 1, idéation (T7).** Le projet est au stade de cadrage : aucune ligne de code produit, aucune stack arrêtée. Toutes les affirmations des documents sont des hypothèses à confronter au terrain.
+
+## Documents
+
+| Document | Contenu |
+|---|---|
+| [docs/ideation/framing.md](docs/ideation/framing.md) | Cadrage synthétique (une page) : problème, personas, proposition de valeur, alternatives |
+| [docs/ideation/One_Pager.md](docs/ideation/One_Pager.md) | Cadrage détaillé, pour l'équipe et la préparation des entretiens |
+| [docs/ideation/field-evidence/](docs/ideation/field-evidence/) | Notes d'entretiens et d'observations, anonymisées |
+| `docs/ideation/feasibility.md` | Étude de faisabilité technique, juridique et économique *(à venir)* |
+| [docs/recruitment/job-descriptions/](docs/recruitment/job-descriptions/) | Profils recherchés pour le Mercato *(à venir)* |
+| [assets/branding/](assets/branding/) | Logo, bannière et charte graphique |
+| [presentations/](presentations/) | Support de soutenance *(à venir)* |
