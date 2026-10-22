@@ -23,3 +23,4 @@ Grimoire est un projet de réseau social open source où chacun garde la main su
 | [docs/recruitment/job-descriptions/](docs/recruitment/job-descriptions/) | Profils recherchés pour le Mercato *(à venir)* |
 | [assets/branding/](assets/branding/) | Logo, bannière et charte graphique |
 | [presentations/](presentations/) | Support de soutenance *(à venir)* |
+| [Maquette du Dual View](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) | Maquette interactive (mobile et ordinateur) : deux panneaux indépendants, formats de fil, son, plein écran. Contenus fictifs, aucune fonctionnalité réelle |

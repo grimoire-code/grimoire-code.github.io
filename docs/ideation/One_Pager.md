@@ -75,7 +75,7 @@ Les communautés sont notre point d'entrée sur le marché, pas l'identité déf
 
 Par défaut, des profils prêts à l'emploi évitent toute configuration obligatoire.
 
-**2. Le Dual View.** Un écran partagé ergonomique qui combine, en un geste, deux expériences indépendantes de Grimoire : fils, messages, mini-jeux intégrés, modules. Chaque panneau garde son défilement, ses filtres et son son ; on peut les inverser ou en agrandir un temporairement. Ce n'est pas un gestionnaire de fenêtres, et il ne vise pas à intégrer des jeux externes.
+**2. Le Dual View.** Un écran partagé ergonomique qui combine, en un geste, deux expériences indépendantes de Grimoire : fils, messages, mini-jeux intégrés, modules. Chaque panneau garde son défilement, ses filtres et son son ; on peut les inverser ou en agrandir un temporairement. Ce n'est pas un gestionnaire de fenêtres, et il ne vise pas à intégrer des jeux externes. [Maquette interactive](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) (mobile et ordinateur, contenus fictifs).
 
 **3. Un écosystème de jeux facultatif.** Plusieurs jeux partageant une direction artistique, un personnage, des classes et des cosmétiques. Le roguelite, le runner, le tycoon et le tower defense sont des pistes. Le PvE et le jeu hors ligne sont privilégiés, sans pay-to-win. Les jeux ne sont jamais nécessaires pour utiliser le réseau social : ils prolongent l'expérience, notamment dans le Dual View, et parlent directement à notre segment d'entrée.
 
