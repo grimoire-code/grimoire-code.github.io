@@ -77,7 +77,7 @@ Les 13 plans ont été générés (4 s chacun, 720p) et intégrés :
 - les plans 9, 10, 11 et 13 sont incrustés avec `tools/composite.py` (le plan 10 reçoit la mage animée du plan 12) ;
 - les visages du plan 13 sont recadrés hors champ.
 
-À refaire si besoin : le plan 6 (faux texte illisible sur les post-it), en demandant des post-it vierges.
+Le plan 6 a été régénéré avec de vrais mots (« INDICE », « PREUVE », « SUSPECT ») ; le passage où « SUSPECT » s'écrit par à-coups est remplacé par un fondu vers le post-it déjà entouré.
 
 ## Intégrer les vidéos
 

@@ -27,11 +27,12 @@ Grimoire est un projet de réseau social open source où chacun garde la main su
 | [Maquette du Dual View](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) | Maquette interactive (mobile et ordinateur) : deux panneaux indépendants, formats de fil, son, plein écran, mini-jeu animé avec pause ; écrans intentions, routines, algorithme, apparence et données. Contenus fictifs, aucune fonctionnalité réelle |
 | [assets/prototype/dual-view.pdf](assets/prototype/dual-view.pdf) | Export PDF de la maquette, 29 écrans commentés : Dual View sur mobile et ordinateur, intentions, routines, algorithme, apparence et données |
 | [assets/teaser.mp4](assets/teaser.mp4) | Teaser vidéo (1 min 44) : la friction, la vision, l'appel à rejoindre l'équipe |
+| [assets/teaser-discord.mp4](assets/teaser-discord.mp4) | Le même teaser en 720p, sous 8 Mo, pour le partager sur Discord |
 | [assets/teaser-src/](assets/teaser-src/) | Sources du teaser et du mini-jeu « Les Archives », avec la procédure pour régénérer la vidéo |
 
 ## Dépôts
 
 - **Dépôt de référence :** [grimoire-code/grimoire-code.github.io](https://github.com/grimoire-code/grimoire-code.github.io). C'est ici qu'on pousse et qu'on ouvre les pull requests.
-- **Dépôt Epitech :** recopié automatiquement à chaque push (branches et tags) par [.github/workflows/mirror.yml](.github/workflows/mirror.yml). On n'y pousse rien directement : ce serait écrasé au push suivant.
+- **Dépôt Epitech :** recopié automatiquement à chaque push sur `main` (branches et tags) par [.github/workflows/mirror.yml](.github/workflows/mirror.yml). On n'y pousse rien directement : ce serait écrasé au push suivant.
 
 Après un clone : `git config core.hooksPath .githooks`.

@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p _site/assets _site/presentations
           cp -r site/. _site/
-          cp -r assets/branding assets/prototype assets/teaser.mp4 _site/assets/
+          cp -r assets/branding assets/prototype assets/teaser.mp4 assets/teaser-discord.mp4 _site/assets/
           cp presentations/pitch-t7.pdf _site/presentations/
       - name: Publier les documents Markdown
         run: |

@@ -1,8 +1,8 @@
 name: Miroir vers le dépôt Epitech
 
 # grimoire-code/grimoire-code.github.io est le dépôt de référence.
-# Chaque push (et chaque suppression de branche) est recopié dans le dépôt Epitech,
-# branches et tags compris. Ne rien pousser directement côté Epitech : ce serait écrasé.
+# Chaque push sur main déclenche la recopie dans le dépôt Epitech (toutes les branches et
+# tous les tags, branches supprimées comprises). Ne rien pousser directement côté Epitech : ce serait écrasé.
 #
 # Réglages du dépôt grimoire-code :
 #   variable MIRROR_URL      git@github.com:EpitechMscProPromo2028/T-ESP-700-MPL-7-1-esp_700-8.git
@@ -10,9 +10,7 @@ name: Miroir vers le dépôt Epitech
 
 on:
   push:
-    branches-ignore:
-      - "ga-ignore-*"
-  delete:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

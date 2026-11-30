@@ -16,7 +16,8 @@ try {
   let i = 0;
   for (const t of times) {
     await b.eval(`window.seek(${t})`);
-    const name = list ? `t-${String(t).padStart(5, '0')}.jpg` : `f-${String(i + F0).padStart(5, '0')}.jpg`;
+    const ext = process.env.FMT === "png" ? "png" : "jpg"; // FMT=png pour le master sans perte
+    const name = list ? `t-${String(t).padStart(5, "0")}.${ext}` : `f-${String(i + F0).padStart(5, "0")}.${ext}`;
     await b.shot(`${out}/${name}`);
     if (++i % 300 === 0) console.log(i, '/', times.length);
   }

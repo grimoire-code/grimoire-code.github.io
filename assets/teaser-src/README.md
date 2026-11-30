@@ -34,12 +34,13 @@ Prérequis : Google Chrome, Node.js 22 ou plus, Python 3 avec NumPy, ffmpeg. Pou
 
 ```sh
 cd assets/teaser-src
-node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 3 100 images
 python3 tools/music.py /tmp/grimoire-music.wav
-ffmpeg -y -framerate 30 -i /tmp/grimoire-frames/f-%05d.jpg -i /tmp/grimoire-music.wav \
-  -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart \
-  -af volume=3dB -c:a aac -b:a 192k -shortest ../teaser.mp4
+FMT=png node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 3 100 images sans perte
+sh tools/export.sh /tmp/grimoire-frames /tmp/grimoire-music.wav ../../exports
+cp ../../exports/teaser.mp4 ../teaser.mp4 && cp ../../exports/teaser-discord.mp4 ../teaser-discord.mp4
 ```
+
+`tools/export.sh` produit trois versions : `teaser-master.mov` (H.264 sans perte et son PCM, la version non compressée, plusieurs Go, gardée hors du dépôt dans `exports/`), `teaser.mp4` (1080p, CRF 18, pour la vitrine) et `teaser-discord.mp4` (720p en deux passes, toujours sous 8 Mo, pour Discord).
 
 Pour prévisualiser quelques instants seulement : `node tools/frames.mjs "file://$PWD/index.html" /tmp/apercu 30 3.1,52.5,55.2`.
 
