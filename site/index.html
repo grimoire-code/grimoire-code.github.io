@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimoire — le réseau social qui s’adapte à ses utilisateurs</title>
+<meta name="description" content="Grimoire est un projet de réseau social open source où chacun choisit ce qu’il voit, comment, pourquoi et à quel moment, et garde la main sur ses données. Projet de fin d’études Epitech, phase d’idéation.">
+<meta property="og:title" content="Grimoire — le réseau social qui s’adapte à ses utilisateurs">
+<meta property="og:description" content="Simple by default. Powerful by choice. Freedom by design. On construit Grimoire : rejoins l’équipe.">
+<meta property="og:image" content="assets/branding/banner.png">
+<link rel="icon" href="assets/branding/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --noir: #121212; --papier: #F4F4F0; --hl: #F2E35B; --graphite: #5C5C58; --muted: #A8A8A1; --line: #2E2E2B; --card: #1A1A19; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--noir); color: var(--papier); font-family: Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--hl); }
+a:hover { color: var(--papier); }
+img, video { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.hl { background: var(--hl); color: var(--noir); padding: 0 .14em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1, h2, h3 { font-family: 'JetBrains Mono', monospace; letter-spacing: -0.02em; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 68px); font-weight: 800; }
+h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; }
+h3 { font-size: 20px; font-weight: 700; }
+p { margin: 0; text-wrap: pretty; }
+.lead { font-size: clamp(18px, 2vw, 21px); color: #E4E4DE; max-width: 720px; }
+section { padding: 96px 0; border-top: 1px solid var(--line); }
+section.light { background: var(--papier); color: var(--noir); border-top: 0; }
+section.light .kicker { color: var(--graphite); }
+section.light .lead { color: #2A2A28; }
+section.light a { color: var(--noir); }
+
+/* nav */
+header.nav { position: sticky; top: 0; z-index: 10; background: rgba(18,18,18,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 22px; color: var(--papier); text-decoration: none; }
+.logo .g { background: var(--hl); color: var(--noir); padding: 0 3px; margin: 0 2px; line-height: 1.1; }
+.logo .w { margin-left: 10px; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; }
+nav a { color: #C9C9C2; text-decoration: none; font-size: 15px; font-weight: 500; display: inline-block; padding: 10px 0; }
+nav a:hover { color: var(--papier); }
+
+/* hero */
+.hero { padding: 104px 0 88px; border-top: 0; }
+.hero p.lead { margin-top: 28px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid #3A3A37; color: var(--papier); }
+.btn.primary { background: var(--hl); color: var(--noir); border-color: var(--hl); }
+.btn:hover { border-color: var(--papier); color: var(--papier); }
+.btn.primary:hover { background: var(--papier); color: var(--noir); }
+.principles { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 36px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); }
+.status { margin-top: 56px; display: inline-block; font-size: 14px; color: #C9C9C2; border: 1px solid #3A3A37; border-radius: 10px; padding: 10px 14px; }
+
+/* teaser */
+.video { margin-top: 36px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }
+.video video { width: 100%; height: 100%; }
+
+/* grids */
+.grid { display: grid; gap: 20px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { border: 1px solid #34342F; background: var(--card); border-radius: 16px; padding: 24px; }
+section.light .card { background: #fff; border-color: #D6D6CF; }
+.card h3 { margin-bottom: 10px; font-size: 18px; }
+.card p { font-size: 16px; color: #C9C9C2; }
+section.light .card p { color: #3A3A37; }
+.sig { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--hl); }
+section.light .sig { color: var(--graphite); }
+.big { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.04em; margin-bottom: 14px; }
+
+/* table */
+.tbl { margin-top: 36px; overflow-x: auto; border: 1px solid #D6D6CF; border-radius: 14px; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 620px; }
+th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); padding: 14px 18px; border-bottom: 1px solid #D6D6CF; }
+td { padding: 14px 18px; border-bottom: 1px solid #ECECE6; vertical-align: top; line-height: 1.45; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+
+/* dual view */
+.dv { display: grid; gap: 40px; margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.phones { display: flex; gap: 16px; }
+.phones figure { margin: 0; flex: 1 1 0; min-width: 0; }
+.phones img { border-radius: 22px; border: 1px solid #34342F; width: 100%; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.steps li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; font-size: 17px; color: #E4E4DE; }
+.steps li b { width: 32px; height: 32px; border-radius: 8px; background: var(--hl); color: var(--noir); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+.desk { margin-top: 40px; }
+.desk img { border-radius: 14px; border: 1px solid #34342F; }
+.note { font-size: 15px; color: var(--muted); margin-top: 18px; }
+
+/* plan */
+.plan { display: grid; gap: 20px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--hl); color: var(--noir); margin-bottom: 14px; }
+.pill.o { background: transparent; color: #C9C9C2; border: 1px solid #3A3A37; }
+
+/* join */
+.roles { display: grid; gap: 16px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.role { border: 1px solid #34342F; background: var(--card); border-radius: 16px; padding: 22px 24px; }
+.role .k { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--hl); }
+.role h3 { margin: 8px 0 8px; font-family: Inter, sans-serif; letter-spacing: 0; font-size: 20px; }
+.role p { font-size: 15px; color: #C9C9C2; }
+.role .req { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.contact { margin-top: 48px; padding: 32px; border-radius: 18px; background: var(--hl); color: var(--noir); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.contact h3 { font-size: 24px; }
+.contact a.btn { background: var(--noir); color: var(--papier); border-color: var(--noir); }
+.contact a.btn:hover { background: #2A2A28; }
+
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+@media (max-width: 640px) {
+  section { padding: 72px 0; }
+  .hero { padding-top: 64px; }
+  header.nav { position: static; }
+  nav { width: 100%; overflow-x: auto; }
+  nav ul { flex-wrap: nowrap; gap: 0 18px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Grimoire, retour en haut"><span>[</span><span class="g">g</span><span>]</span><span class="w">grimoire</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#probleme">Le problème</a></li>
+        <li><a href="#terrain">Le terrain</a></li>
+        <li><a href="#vision">La vision</a></li>
+        <li><a href="#faisabilite">Faisabilité</a></li>
+        <li><a href="#rejoindre">Nous rejoindre</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Projet de fin d’études · Epitech</p>
+    <h1>Le réseau social qui s’adapte à ses utilisateurs, <span class="hl">et non l’inverse.</span></h1>
+    <p class="lead">Grimoire est un projet de réseau social open source où chacun choisit ce qu’il voit, comment, pourquoi et à quel moment, et garde la main sur ses données.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#rejoindre">Rejoindre l’équipe</a>
+      <a class="btn" href="#teaser">Voir le teaser</a>
+    </div>
+    <div class="principles"><span>Simple by default</span><span>Powerful by choice</span><span>Freedom by design</span></div>
+    <p class="status"><strong>Statut :</strong> phase d’idéation. Aucune ligne de code produit : nous vérifions d’abord que le problème est réel.</p>
+  </div>
+</section>
+
+<section id="teaser">
+  <div class="wrap">
+    <p class="kicker">Teaser · 1 min 36</p>
+    <h2>Grimoire en moins de deux minutes.</h2>
+    <div class="video">
+      <video controls preload="none" poster="img/teaser-poster.jpg">
+        <source src="assets/teaser.mp4" type="video/mp4">
+        <a href="assets/teaser.mp4">Télécharger le teaser (MP4)</a>
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="probleme">
+  <div class="wrap">
+    <p class="kicker">Le problème</p>
+    <h2>Les communautés geek étudiantes s’adaptent à des plateformes qui ne sont pas faites pour elles.</h2>
+    <p class="lead" style="margin-top:20px">Joueurs, collectionneurs, passionnés de manga, de dev ou de culture pop font vivre leur passion sur des services conçus pour d’autres objectifs. Nous supposons quatre frustrations.</p>
+    <div class="grid">
+      <div class="card"><h3>Une personnalisation peu contextuelle</h3><p>Un fil se choisit parfois, mais s’adapte rarement au moment et à l’usage : se détendre, se tenir informé, suivre sa communauté.</p><p class="sig">Signal déclaratif</p></div>
+      <div class="card"><h3>Une veille coûteuse</h3><p>Trier soi-même un défilement sans fin, pour un résultat déjà périmé le lendemain.</p><p class="sig">≈ 1 h par jour dans le cas observé</p></div>
+      <div class="card"><h3>Une vie numérique éclatée</h3><p>Une application pour discuter, une pour se détendre, une pour débattre, un jeu à côté. Basculer de l’une à l’autre fait perdre le fil.</p><p class="sig">Une partie perdue pour répondre à un proche</p></div>
+      <div class="card"><h3>Une maîtrise limitée des données</h3><p>Peu de choix sur leur hébergement, leur exploitation et leur portabilité.</p><p class="sig">Aucun signal terrain pour l’instant</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="terrain" class="light">
+  <div class="wrap">
+    <p class="kicker">La découverte du problème</p>
+    <h2>Ce que le terrain dit, et ce qu’il ne dit pas encore.</h2>
+    <p class="lead" style="margin-top:20px">Tout est parti d’une auto-observation d’un fondateur. C’est un point de départ, pas une preuve : nous confrontons maintenant ces hypothèses à des entretiens externes, menés sur des faits passés plutôt que sur des intentions.</p>
+    <div class="grid">
+      <div class="card"><div class="big">≈1 h</div><p>par jour pour constituer une veille, déjà dépassée le lendemain. Le souhait : pouvoir simplement « écrire ce qu’on veut voir ».</p></div>
+      <div class="card"><div class="big">1</div><p>partie impossible à mettre en pause, perdue pour avoir répondu à un proche.</p></div>
+      <div class="card"><div class="big">0</div><p>fois où le contenu cherché chaque jour dans son fil a été retrouvé.</p></div>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Hypothèse</th><th scope="col">Question</th><th scope="col">État</th></tr></thead>
+        <tbody>
+          <tr><td>H1 Frustration</td><td>Ces gênes sont-elles vécues au-delà de l’équipe ?</td><td>Premiers signaux, une seule source interne</td></tr>
+          <tr><td>H2 Usage</td><td>Des profils de fil prêts à l’emploi seraient-ils adoptés ?</td><td>À tester en entretien</td></tr>
+          <tr><td>H3 Adoption</td><td>Ces bénéfices justifient-ils d’essayer une nouvelle plateforme ?</td><td>À tester en entretien</td></tr>
+          <tr><td>H4 Animateurs</td><td>Un animateur entraînerait-il sa communauté ?</td><td>Hypothèse la plus risquée, plan de test ci-dessous</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="wrap">
+    <p class="kicker">La vision</p>
+    <h2>Choisir <span class="hl">ce qu’on voit</span>, comment, pourquoi et à quel moment.</h2>
+    <div class="grid">
+      <div class="card"><h3>Simple by default</h3><p>Utilisable immédiatement, avec des fils prêts à l’emploi. Rien à configurer pour commencer.</p></div>
+      <div class="card"><h3>Powerful by choice</h3><p>Des algorithmes qu’on choisit, crée ou partage, décrits par intentions et organisés en profils selon le moment de la journée.</p></div>
+      <div class="card"><h3>Freedom by design</h3><p>Open source, sans publicité ciblée, recommandations expliquées, données exportables.</p></div>
+    </div>
+
+    <div class="dv">
+      <div class="phones">
+        <figure><img src="assets/prototype/screens/m-01-defaut.jpg" alt="Maquette mobile du Dual View : un fil de veille en haut, un mini-jeu en bas" loading="lazy" width="780" height="1688"><figcaption>Un fil et un mini-jeu</figcaption></figure>
+        <figure><img src="assets/prototype/screens/m-05-messages.jpg" alt="Maquette mobile du Dual View : le fil en haut, les messages d’un club en bas" loading="lazy" width="780" height="1688"><figcaption>Le fil et les messages du club</figcaption></figure>
+      </div>
+      <div>
+        <h3 style="font-size:28px">Le Dual View : deux expériences, <span class="hl">un seul écran</span>.</h3>
+        <ul class="steps" style="margin-top:28px">
+          <li><b>1</b>Deux panneaux indépendants : un fil, des messages, une communauté ou un mini-jeu.</li>
+          <li><b>2</b>Chacun garde son défilement, ses formats et son son.</li>
+          <li><b>3</b>Un séparateur pour redimensionner, inverser ou agrandir un panneau.</li>
+          <li><b>4</b>Chaque contenu peut dire « pourquoi » il apparaît.</li>
+        </ul>
+        <p class="note">Maquette interactive, contenus fictifs, aucune fonctionnalité réelle. C’est une réponse envisagée, que les entretiens doivent encore valider. <a href="assets/prototype/dual-view.pdf">Export PDF de la maquette (17 écrans commentés)</a>.</p>
+      </div>
+    </div>
+    <figure class="desk" style="margin:40px 0 0">
+      <img src="assets/prototype/screens/d-04-communaute-pourquoi.jpg" alt="Maquette ordinateur : à gauche un fil avec l’explication « Proposé car : vous suivez #selfhost, profil Veille tech, tri chronologique », à droite les annonces d’un club triées par date" loading="lazy" width="2560" height="1600">
+      <figcaption>Sur ordinateur : un fil qui s’explique, à côté des annonces du club, triées par date et non par popularité.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="alternatives" class="light">
+  <div class="wrap">
+    <p class="kicker">Les alternatives</p>
+    <h2>Pourquoi on les utilise quand même.</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Alternative</th><th scope="col">Où elle ne suffit pas</th><th scope="col">Pourquoi on l’utilise quand même</th></tr></thead>
+        <tbody>
+          <tr><td>Discord</td><td>Les contenus se perdent dans le flux de discussion</td><td>Gratuit, déjà adopté par le segment, outils complets</td></tr>
+          <tr><td>Instagram, TikTok</td><td>Recommandations peu expliquées</td><td>Tout le monde y est, divertissement immédiat</td></tr>
+          <tr><td>Reddit</td><td>Présentation peu personnalisable</td><td>Volume de contenu, archives</td></tr>
+          <tr><td>Bluesky</td><td>Adaptation au contexte à documenter</td><td>Choix de fils, réseau déjà en place</td></tr>
+          <tr><td>Agrégateurs (RSS…)</td><td>Tri par sources, pas par intentions</td><td>Gratuits, maîtrisables</td></tr>
+          <tr><td>Fédivers</td><td>Choix d’une instance, découverte</td><td>Valeurs proches, sans publicité</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="margin-top:28px">Grimoire ne cherche pas à remplacer Discord du jour au lendemain, mais à le compléter là où il ne suffit pas : des annonces et des contenus qui doivent durer.</p>
+  </div>
+</section>
+
+<section id="faisabilite">
+  <div class="wrap">
+    <p class="kicker">Faisabilité</p>
+    <h2>Réaliste, si le premier produit reste centré.</h2>
+    <div class="grid">
+      <div class="card"><h3>Technique</h3><p>Aucune brique de recherche. La difficulté tient au volume : médias, modération, recommandations au démarrage. Pas de dépendance aux API des grandes plateformes.</p></div>
+      <div class="card"><h3>Juridique</h3><p>RGPD et DSA s’appliquent. Le DSA demande d’expliquer les recommandations et de les rendre réglables : exactement ce que Grimoire veut offrir.</p></div>
+      <div class="card"><h3>Économique</h3><p>Sans publicité ciblée, l’exploitation peut être couverte par un abonnement de soutien, sans fonctionnalité réservée. Tout dépend de l’adoption.</p></div>
+    </div>
+    <div class="plan">
+      <div class="card"><span class="pill">Décembre 2026</span><h3>10 entretiens au moins</h3><p>Dont des animateurs de clubs et d’associations, sur des faits passés.</p></div>
+      <div class="card"><span class="pill">Janvier 2027</span><h3>Un test sans code</h3><p>Quatre semaines d’annonces centralisées avec quelques clubs volontaires, à côté de leur Discord.</p></div>
+      <div class="card"><span class="pill">Critères fixés d’avance</span><h3>Continuer ou recentrer</h3><p>Si les animateurs ne s’en emparent pas, nous recentrons Grimoire sur le membre plutôt que de défendre une idée invalidée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rejoindre">
+  <div class="wrap">
+    <p class="kicker">Mercato · phase 2</p>
+    <h2>On construit Grimoire. <span class="hl">Rejoins l’équipe.</span></h2>
+    <p class="lead" style="margin-top:20px">Une équipe d’environ sept personnes pour concevoir (T8) puis construire (T9 et T10) le premier produit. Pas besoin d’être déjà dans une communauté geek : savoir écouter des utilisateurs compte davantage.</p>
+    <div class="roles">
+      <div class="role"><span class="k">Produit · priorité haute</span><h3>Product designer UI/UX</h3><p>Rendre simple un produit très réglable : Dual View sur petit écran, « Pourquoi ? », tests d’usage.</p><p class="req">Prérequis : avoir conçu un parcours complet jusqu’à la maquette interactive.</p></div>
+      <div class="role"><span class="k">Web · priorité haute</span><h3>Développeur·se front-end</h3><p>Le Dual View, l’interface modulable, l’accessibilité.</p><p class="req">Prérequis : HTML, CSS, JavaScript ; une application web avec un framework moderne.</p></div>
+      <div class="role"><span class="k">Serveur · priorité haute</span><h3>Développeur·se back-end</h3><p>Graphe social, messages, export des données, outils de modération.</p><p class="req">Prérequis : une API web complète ; bases de données relationnelles.</p></div>
+      <div class="role"><span class="k">Mobile · priorité moyenne</span><h3>Développeur·se mobile</h3><p>Notifications, magasins d’applications, performance sur appareils modestes.</p><p class="req">Prérequis : une application mobile menée à terme.</p></div>
+      <div class="role"><span class="k">Données · priorité moyenne</span><h3>Ingénieur·e données et recommandation</h3><p>Fils par intentions, démarrage à froid, recommandations qui s’expliquent.</p><p class="req">Prérequis : programmation, manipulation de données, notions de statistiques.</p></div>
+      <div class="role"><span class="k">Infra · priorité moyenne</span><h3>Ingénieur·e DevOps et sécurité</h3><p>Hébergement dans l’UE, coûts des médias, sécurité et sauvegardes.</p><p class="req">Prérequis : Linux, réseau, conteneurs ; une chaîne d’intégration continue.</p></div>
+    </div>
+    <p class="note">Tout le reste s’apprend sur le projet : temps réel, accessibilité, recommandation, RGPD appliqué, infrastructure sous forme de code.</p>
+    <div class="contact">
+      <div><h3>Intéressé·e ?</h3><p>Viens nous parler pendant le Mercato, ou écris-nous.</p></div>
+      <a class="btn" href="[LIEN DE CONTACT]">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:18px"><span>[</span><span class="g">g</span><span>]</span><span class="w">grimoire</span></span>
+    <span>Your network. Your rules. Your experience. · Projet de fin d’études Epitech, 2026</span>
+  </div>
+</footer>
+</body>
+</html>
