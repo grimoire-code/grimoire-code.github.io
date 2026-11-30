@@ -19,8 +19,10 @@ Grimoire est un projet de réseau social open source où chacun garde la main su
 | [docs/ideation/framing.md](docs/ideation/framing.md) | Cadrage synthétique (une page) : problème, personas, proposition de valeur, alternatives |
 | [docs/ideation/One_Pager.md](docs/ideation/One_Pager.md) | Cadrage détaillé, pour l'équipe et la préparation des entretiens |
 | [docs/ideation/field-evidence/](docs/ideation/field-evidence/) | Notes d'entretiens et d'observations, anonymisées |
-| `docs/ideation/feasibility.md` | Étude de faisabilité technique, juridique et économique *(à venir)* |
-| [docs/recruitment/job-descriptions/](docs/recruitment/job-descriptions/) | Profils recherchés pour le Mercato *(à venir)* |
+| [docs/ideation/feasibility.md](docs/ideation/feasibility.md) | Étude de faisabilité technique, juridique et économique, et hypothèse la plus risquée |
+| [docs/recruitment/job-descriptions/](docs/recruitment/job-descriptions/) | Profils recherchés pour le Mercato : six fiches, prérequis et compétences à acquérir |
 | [assets/branding/](assets/branding/) | Logo, bannière et charte graphique |
 | [presentations/](presentations/) | Support de soutenance *(à venir)* |
 | [Maquette du Dual View](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) | Maquette interactive (mobile et ordinateur) : deux panneaux indépendants, formats de fil, son, plein écran. Contenus fictifs, aucune fonctionnalité réelle |
+| [assets/prototype/dual-view.pdf](assets/prototype/dual-view.pdf) | Export PDF de la maquette : 17 états commentés, mobile et ordinateur |
+| [assets/teaser.mp4](assets/teaser.mp4) | Teaser vidéo (1 min 36) : la friction, la vision, l'appel à rejoindre l'équipe |
