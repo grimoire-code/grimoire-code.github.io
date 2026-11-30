@@ -1,10 +1,14 @@
-# Procedural soundtrack for the Grimoire teaser (94 s): sparse keys, soft pad, UI and game sounds. Usage: python3 music.py out.wav
+# Procedural soundtrack for the Grimoire teaser (1 min 44): sparse keys, soft pad, UI and game sounds. Usage: python3 music.py out.wav
 import sys, wave
 import numpy as np
 
 SR = 44100
-DUR = 94.0
+DUR = 104.2
 OFF = 0.0  # added to every event start: the doomscroll opening, then the rest shifted by 10 s
+# b-roll shots inserted in the timeline (same as index.html): [time in the 94 s timeline, duration]
+GAPS = [(0, 3.4), (10.2, 3.6), (19.1, 3.2)]
+def remap(t):
+    return t + sum(d for g, d in GAPS if t >= g)
 N = int(SR * DUR)
 L = np.zeros(N)
 R = np.zeros(N)
@@ -16,7 +20,7 @@ def midi(m):
 
 
 def add(sig, start, gain=1.0, pan=0.0):
-    i = int((start + OFF) * SR)
+    i = int(remap(start + OFF) * SR)
     if i >= N:
         return
     j = min(N, i + len(sig))
@@ -235,6 +239,31 @@ chime([84, 88, 91, 96], base + 4.2 + 2.95, 0.05, 0.06, 1.8)
 crumble(base + 4.2 + 4.37, 0.28)
 chime([79, 84, 88, 91, 96, 100], base + 4.2 + 4.7, 0.08, 0.07, 2.2)
 pad([48, 55, 60, 64, 67, 72], base + 4.2 + 5.6, 3.0, 0.12)
+
+# Flow shots: their own ambient sound, at absolute times in the final timeline
+import os
+def clip_wav(path, at, gain, fade=0.25):
+    if not os.path.exists(path):
+        return
+    with wave.open(path) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(np.float64).reshape(-1, w.getnchannels()) / 32768
+    n = len(x); f = int(fade * SR)
+    env_ = np.ones(n); env_[:f] = np.linspace(0, 1, f); env_[-f:] = np.linspace(1, 0, f)
+    i = int(at * SR); j = min(N, i + n)
+    L[i:j] += x[: j - i, 0] * env_[: j - i] * gain
+    R[i:j] += x[: j - i, -1] * env_[: j - i] * gain
+here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'flow')
+clip_wav(os.path.join(here, 'broll-sofa.wav'), 0.0, 0.55)
+clip_wav(os.path.join(here, 'broll-gamer.wav'), 13.6, 0.55)
+clip_wav(os.path.join(here, 'broll-desk.wav'), 26.1, 0.5)
+clip_wav(os.path.join(here, 'broll-club.wav'), 94.2, 0.35)
+# a soft bed under the shots so the music never drops out
+_off = OFF; OFF = 0.0
+GAPS_BAK = GAPS; GAPS = []
+pad([50, 57, 62, 66], 0.2, 3.4, 0.07)
+pad([45, 52, 57, 60], 13.6, 3.7, 0.07)
+pad([48, 55, 59, 64], 26.1, 3.3, 0.06)
+GAPS = GAPS_BAK; OFF = _off
 
 # room: two short delays, then gentle saturation and normalisation
 for d, g in ((int(0.29 * SR), 0.16), (int(0.47 * SR), 0.09)):

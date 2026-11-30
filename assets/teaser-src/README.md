@@ -1,17 +1,19 @@
 # Sources du teaser et du mini-jeu
 
-Tout ce qu'il faut pour régénérer [`assets/teaser.mp4`](../teaser.mp4) (1 min 34, 1080p, 30 i/s) et pour faire tourner la scène de jeu « Les Archives ». Ce n'est pas du code produit : ce sont des supports de présentation, au même titre que la maquette.
+Tout ce qu'il faut pour régénérer [`assets/teaser.mp4`](../teaser.mp4) (1 min 44, 1080p, 30 i/s) et pour faire tourner la scène de jeu « Les Archives ». Ce n'est pas du code produit : ce sont des supports de présentation, au même titre que la maquette.
 
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Le teaser, animé avec la Web Animations API. Il s'ouvre sur 10 s de défilement dans le fil « Pause » (chats, pop culture, thème Océan) ; la variable `OFF` décale tout ce qui suit. Toutes les animations sont en pause et pilotées par `window.seek(t)`, ce qui rend chaque image déterministe. |
+| `index.html` | Le teaser, animé avec la Web Animations API. Il s'ouvre sur un plan filmé (défilement du soir), puis 10 s de défilement dans le fil « Pause » avec les vraies vidéos ; la variable `OFF` décale ce qui suit, et `GAPS` insère les plans filmés (`remap()` recalcule chaque image clé). Toutes les animations sont en pause et pilotées par `window.seek(t)`, ce qui rend chaque image déterministe. |
 | `game.js` | Le rendu du jeu (canvas 2D, vue isométrique, éclairage, HUD). `GrimoireGame.create(canvas, { layout, script, dpr }).draw(t)` dessine l'image au temps `t`. |
 | `demo.html` | Le jeu en temps réel dans le navigateur, avec les trois scripts. |
 | `blank.html` | Page vide qui charge `game.js`, utilisée par `tools/gamestill.mjs`. |
 | `assets/` | Captures de la maquette utilisées par le teaser (fil Pause, fil, intentions, routines, algorithme, réglages, messages). |
 | `art/pause-videos.html` | Les huit illustrations originales des vidéos du fil Pause (SVG), exportées avec `tools/svgshots.mjs`. |
+| `assets/flow/` | Vidéos Google Flow : les 8 vidéos du fil Pause (720p, sans son) et les 4 plans filmés déjà incrustés (`broll-*.mp4`, avec leur son d'ambiance en `.wav`). |
+| `tools/composite.py` | Incruste les écrans de la maquette dans les écrans verts des plans Flow (détection du vert, perspective, masque doux). Il faut les originaux Flow, gardés hors du dépôt (`teaser.zip`). |
 | `flow-prompts.md` | Prompts Google Flow pour générer les vidéos du fil Pause et des plans du teaser, avec les ingrédients à préparer. |
 | `tools/` | Pilote Chrome sans dépendance (`cdp.mjs`), rendu image par image (`frames.mjs`), musique procédurale (`music.py`), image fixe du jeu (`gamestill.mjs`), impression PDF (`print.mjs`). |
 
@@ -28,11 +30,11 @@ Ouvrir `index.html?play` dans Chrome lit le teaser en temps réel (sans le son).
 
 ## Régénérer la vidéo
 
-Prérequis : Google Chrome, Node.js 22 ou plus, Python 3 avec NumPy, ffmpeg.
+Prérequis : Google Chrome, Node.js 22 ou plus, Python 3 avec NumPy, ffmpeg. Pour refaire les incrustations : OpenCV et Pillow, puis `python3 tools/composite.py <originaux Flow> assets/flow assets <sortie>` et copier les `broll-*` dans `assets/flow/`.
 
 ```sh
 cd assets/teaser-src
-node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 2 800 images
+node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 3 100 images
 python3 tools/music.py /tmp/grimoire-music.wav
 ffmpeg -y -framerate 30 -i /tmp/grimoire-frames/f-%05d.jpg -i /tmp/grimoire-music.wav \
   -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart \

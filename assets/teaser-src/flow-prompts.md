@@ -17,7 +17,7 @@ Ces prompts servent à générer, avec Google Flow, des vidéos courtes à inté
 
 | Ingrédient | Fichier du dépôt | Sert à |
 |---|---|---|
-| Le chat roux du carton | `assets/teaser-src/assets/pz-strip.jpg` (première vidéo) ou l'illustration source `art/pause-videos.html`, scène 1 | Garder le même chat dans les plans 1, 4 et 7 |
+| Le chat roux du carton | l’illustration source `art/pause-videos.html`, scène 1 (dossier d’ingrédients : `00-personnage-chat-roux-gros-plan.jpg`) | Garder le même chat dans les plans 1, 4 et 7 |
 | La palette Océan | une capture du fil Pause en thème Océan, `assets/prototype/screens/n-pause-feed.jpg` | Donner la lumière bleu-vert des plans du teaser |
 | La mage Archiviste | `site/img/teaser-poster.jpg` ou une image fixe tirée de `demo.html` | Le plan de jeu (plan 12), pour coller au rendu du teaser |
 | L'écran de téléphone vert | à générer dans Flow (plan 9) | Incruster ensuite l'interface de la maquette |
@@ -68,6 +68,16 @@ Chaque persona est filmé de dos ou par les mains seulement : personne n'est ide
 
 **13. Le club** (avant l'appel à rejoindre l'équipe)
 > Cinematic 16:9 shot of a table during a student club evening: hands moving board game pieces, snacks, laughter, warm light, a phone on the table showing a chroma green screen. Faces stay out of frame or out of focus. Friendly, inclusive mood. Ambient chatter and laughter, no clear words. No text, no logos.
+
+## État au 30 novembre 2026
+
+Les 13 plans ont été générés (4 s chacun, 720p) et intégrés :
+
+- les 8 vidéos du fil Pause remplacent les illustrations dans la maquette et dans le teaser ;
+- les plans 9, 10, 11 et 13 sont incrustés avec `tools/composite.py` (le plan 10 reçoit la mage animée du plan 12) ;
+- les visages du plan 13 sont recadrés hors champ.
+
+À refaire si besoin : le plan 6 (faux texte illisible sur les post-it), en demandant des post-it vierges.
 
 ## Intégrer les vidéos
 
