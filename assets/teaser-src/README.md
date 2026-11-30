@@ -1,16 +1,17 @@
 # Sources du teaser et du mini-jeu
 
-Tout ce qu'il faut pour régénérer [`assets/teaser.mp4`](../teaser.mp4) (1 min 24, 1080p, 30 i/s) et pour faire tourner la scène de jeu « Les Archives ». Ce n'est pas du code produit : ce sont des supports de présentation, au même titre que la maquette.
+Tout ce qu'il faut pour régénérer [`assets/teaser.mp4`](../teaser.mp4) (1 min 34, 1080p, 30 i/s) et pour faire tourner la scène de jeu « Les Archives ». Ce n'est pas du code produit : ce sont des supports de présentation, au même titre que la maquette.
 
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Le teaser, animé avec la Web Animations API. Toutes les animations sont en pause et pilotées par `window.seek(t)`, ce qui rend chaque image déterministe. |
+| `index.html` | Le teaser, animé avec la Web Animations API. Il s'ouvre sur 10 s de défilement dans le fil « Pause » (chats, pop culture, thème Océan) ; la variable `OFF` décale tout ce qui suit. Toutes les animations sont en pause et pilotées par `window.seek(t)`, ce qui rend chaque image déterministe. |
 | `game.js` | Le rendu du jeu (canvas 2D, vue isométrique, éclairage, HUD). `GrimoireGame.create(canvas, { layout, script, dpr }).draw(t)` dessine l'image au temps `t`. |
 | `demo.html` | Le jeu en temps réel dans le navigateur, avec les trois scripts. |
 | `blank.html` | Page vide qui charge `game.js`, utilisée par `tools/gamestill.mjs`. |
-| `assets/` | Captures de la maquette utilisées par le teaser (fil, intentions, routines, algorithme, réglages, messages). |
+| `assets/` | Captures de la maquette utilisées par le teaser (fil Pause, fil, intentions, routines, algorithme, réglages, messages). |
+| `art/pause-videos.html` | Les huit illustrations originales des vidéos du fil Pause (SVG), exportées avec `tools/svgshots.mjs`. |
 | `tools/` | Pilote Chrome sans dépendance (`cdp.mjs`), rendu image par image (`frames.mjs`), musique procédurale (`music.py`), image fixe du jeu (`gamestill.mjs`), impression PDF (`print.mjs`). |
 
 Le jeu accepte trois mises en page (`full`, `panel`, `cine`) et quatre scripts :
@@ -30,7 +31,7 @@ Prérequis : Google Chrome, Node.js 22 ou plus, Python 3 avec NumPy, ffmpeg.
 
 ```sh
 cd assets/teaser-src
-node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 2 500 images
+node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 2 800 images
 python3 tools/music.py /tmp/grimoire-music.wav
 ffmpeg -y -framerate 30 -i /tmp/grimoire-frames/f-%05d.jpg -i /tmp/grimoire-music.wav \
   -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart \

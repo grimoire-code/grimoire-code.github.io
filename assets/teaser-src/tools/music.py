@@ -1,9 +1,10 @@
-# Procedural soundtrack for the Grimoire teaser (84 s): sparse keys, soft pad, UI and game sounds. Usage: python3 music.py out.wav
+# Procedural soundtrack for the Grimoire teaser (94 s): sparse keys, soft pad, UI and game sounds. Usage: python3 music.py out.wav
 import sys, wave
 import numpy as np
 
 SR = 44100
-DUR = 84.0
+DUR = 94.0
+OFF = 0.0  # added to every event start: the doomscroll opening, then the rest shifted by 10 s
 N = int(SR * DUR)
 L = np.zeros(N)
 R = np.zeros(N)
@@ -15,7 +16,7 @@ def midi(m):
 
 
 def add(sig, start, gain=1.0, pan=0.0):
-    i = int(start * SR)
+    i = int((start + OFF) * SR)
     if i >= N:
         return
     j = min(N, i + len(sig))
@@ -110,6 +111,19 @@ def pulse(start, gain=0.16):
     s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11)
     add(s, start, gain)
 
+
+# 0 · 0-10: the doomscroll, a bright easy pad, one note per swipe, the reminder and the tap
+pad([50, 57, 62, 66, 69], 0.3, 6.6, 0.11)
+for i, m in enumerate([74, 78, 81, 78]):
+    key(m, 0.7 + i * 0.32, 0.05, (-0.2, 0.2, -0.1, 0.1)[i], 1.6)
+for k, (t, notes) in enumerate([(2.0, 74), (3.1, 76), (4.0, 78), (4.75, 81), (5.35, 83), (5.85, 85), (6.3, 86)]):
+    swish(t, 0.3, 0.035 + k * 0.006)
+    key(notes, t + 0.12, 0.055, 0.25 * (-1) ** k, 1.2)
+ding(6.6, 0.12)
+pad([47, 54, 59, 62, 66], 6.7, 3.4, 0.09)
+key(78, 7.2, 0.05, -0.2, 2.2); key(74, 7.9, 0.045, 0.2, 2.2)
+tap(8.6, 0.07)
+OFF = 10.0
 
 # A · 0-9: the evening, a quiet minor pad, the notification, the lost game
 pad([45, 52, 57, 60], 0.3, 5.4, 0.13)
