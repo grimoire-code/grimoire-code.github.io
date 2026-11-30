@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimoire — Les Archives (démo du mini-jeu)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #121212; color: #F4F4F0; font-family: Inter, sans-serif; }
+  main { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; }
+  figure { margin: 0; }
+  canvas { display: block; border-radius: 16px; border: 1px solid #2E2E2B; }
+  figcaption { font: 500 13px 'JetBrains Mono', monospace; color: #A8A8A1; margin-top: 8px; }
+  button { margin-top: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #F2E35B; color: #121212; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <figure><canvas id="live" style="width:390px;height:330px"></canvas><figcaption>Panneau Dual View, boucle « live » (celle de la maquette)</figcaption><button id="pause">Pause</button></figure>
+  <figure><canvas id="lose" style="width:390px;height:844px"></canvas><figcaption>Plein écran, script « lose » (ouverture du teaser)</figcaption></figure>
+  <figure><canvas id="win" style="width:390px;height:330px"></canvas><figcaption>Panneau, script « win » (pause auto pendant la réponse)</figcaption></figure>
+</main>
+<script src="game.js"></script>
+<script>
+(async () => {
+  await document.fonts.ready;
+  await Promise.all(['700 12px Cinzel', '900 12px Inter', '800 12px Inter', '500 12px "JetBrains Mono"'].map((f) => document.fonts.load(f)));
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const make = (id, layout, script) => {
+    const c = document.getElementById(id);
+    c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+    return GrimoireGame.create(c, { layout, script, dpr });
+  };
+  const live = make('live', 'panel', 'live'), lose = make('lose', 'full', 'lose'), win = make('win', 'panel', 'win');
+  let clock = 1.2, paused = false, last = performance.now();
+  document.getElementById('pause').onclick = (e) => { paused = !paused; e.target.textContent = paused ? 'Reprendre' : 'Pause'; };
+  const t0 = performance.now();
+  const frame = (now) => {
+    if (!paused) clock += (now - last) / 1000;
+    last = now;
+    const t = (now - t0) / 1000;
+    live.draw(clock);
+    lose.draw(t % 7);
+    win.draw(t % 9);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
