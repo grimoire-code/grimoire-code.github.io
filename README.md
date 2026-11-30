@@ -23,8 +23,12 @@ Grimoire est un projet de réseau social open source où chacun garde la main su
 | [docs/recruitment/job-descriptions/](docs/recruitment/job-descriptions/) | Profils recherchés pour le Mercato : six fiches, prérequis et compétences à acquérir |
 | [assets/branding/](assets/branding/) | Logo, bannière et charte graphique |
 | [presentations/pitch-t7.pdf](presentations/pitch-t7.pdf) | Support de soutenance (18 diapositives), source dans [presentations/pitch-t7/](presentations/pitch-t7/) et [notes d'oral](presentations/pitch-t7-notes.md) |
-| [site/](site/) | Vitrine publique (GitHub Pages), déployée par [.github/workflows/pages.yml](.github/workflows/pages.yml) |
+| [site/](site/) | Vitrine publique (GitHub Pages), déployée par [.github/workflows/pages.yml](.github/workflows/pages.yml) et publiée sur [grimoire-code.github.io](https://grimoire-code.github.io/) |
 | [Maquette du Dual View](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) | Maquette interactive (mobile et ordinateur) : deux panneaux indépendants, formats de fil, son, plein écran, mini-jeu animé avec pause ; écrans intentions, routines, algorithme, apparence et données. Contenus fictifs, aucune fonctionnalité réelle |
 | [assets/prototype/dual-view.pdf](assets/prototype/dual-view.pdf) | Export PDF de la maquette, 23 écrans commentés : Dual View sur mobile et ordinateur, intentions, routines, algorithme, apparence et données |
 | [assets/teaser.mp4](assets/teaser.mp4) | Teaser vidéo (1 min 24) : la friction, la vision, l'appel à rejoindre l'équipe |
 | [assets/teaser-src/](assets/teaser-src/) | Sources du teaser et du mini-jeu « Les Archives », avec la procédure pour régénérer la vidéo |
+
+## Miroir public
+
+Le dépôt est recopié chaque heure dans [grimoire-code/grimoire-code.github.io](https://github.com/grimoire-code/grimoire-code.github.io) par [.github/workflows/mirror.yml](.github/workflows/mirror.yml). Le dépôt de référence reste celui d'Epitech : on ne pousse rien directement dans le miroir, les modifications y seraient écrasées.

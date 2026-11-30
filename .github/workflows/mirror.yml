@@ -1,0 +1,42 @@
+name: Miroir grimoire-code
+
+# Recopie le dépôt Epitech (branches et tags) dans grimoire-code/grimoire-code.github.io.
+# Ce fichier vit dans les deux dépôts, mais le job ne tourne que dans le miroir :
+# le dépôt Epitech ne permet pas d'y stocker un secret, c'est donc le miroir qui va chercher les changements.
+#
+# Secret requis dans le miroir : MIRROR_TOKEN, un jeton GitHub classique avec les droits
+# « repo » et « workflow », appartenant à un compte qui lit le dépôt Epitech et écrit dans le miroir.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'grimoire-code/grimoire-code.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Synchroniser depuis le dépôt Epitech
+        env:
+          TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          SOURCE: EpitechMscProPromo2028/T-ESP-700-MPL-7-1-esp_700-8
+          TARGET: ${{ github.repository }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret MIRROR_TOKEN manquant dans le dépôt miroir."
+            exit 1
+          fi
+          git init -q --bare source.git
+          cd source.git
+          git fetch -q "https://x-access-token:${TOKEN}@github.com/${SOURCE}.git" \
+            '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+          git push --prune "https://x-access-token:${TOKEN}@github.com/${TARGET}.git" \
+            '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
