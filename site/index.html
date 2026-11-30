@@ -188,6 +188,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     <p class="kicker">La découverte du problème</p>
     <h2>Ce que le terrain dit, et ce qu’il ne dit pas encore.</h2>
     <p class="lead" style="margin-top:20px">Tout est parti d’une auto-observation d’un fondateur. C’est un point de départ, pas une preuve : nous confrontons maintenant ces hypothèses à des entretiens externes, menés sur des faits passés plutôt que sur des intentions.</p>
+    <p class="sig" style="margin-top:16px; color:var(--noir)">Entretiens externes au 30 novembre 2026 : 0 sur 10 visés. Campagne en décembre.</p>
     <div class="grid">
       <div class="card"><div class="big">≈1 h</div><p>par jour pour constituer une veille, déjà dépassée le lendemain. Le souhait : pouvoir simplement « écrire ce qu’on veut voir ».</p></div>
       <div class="card"><div class="big">1</div><p>partie impossible à mettre en pause, perdue pour avoir répondu à un proche.</p></div>
@@ -230,13 +231,22 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
           <li><b>3</b>Un séparateur pour redimensionner, inverser ou agrandir un panneau.</li>
           <li><b>4</b>Chaque contenu peut dire « pourquoi » il apparaît.</li>
         </ul>
-        <p class="note">Maquette interactive, contenus fictifs, aucune fonctionnalité réelle. C’est une réponse envisagée, que les entretiens doivent encore valider. <a href="assets/prototype/dual-view.pdf">Export PDF de la maquette (23 écrans commentés)</a>.</p>
+        <p class="note">Maquette interactive, contenus fictifs, aucune fonctionnalité réelle. C’est une réponse envisagée, que les entretiens doivent encore valider. <a href="assets/prototype/dual-view.pdf">Export PDF de la maquette (23 écrans commentés)</a> · <a href="https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh">maquette interactive</a>.</p>
       </div>
     </div>
     <figure class="desk" style="margin:40px 0 0">
       <img src="assets/prototype/screens/d-04-communaute-pourquoi.jpg" alt="Maquette ordinateur : à gauche un fil avec l’explication « Proposé car : vous suivez #selfhost, profil Veille tech, tri chronologique », à droite les annonces d’un club triées par date" loading="lazy" width="2560" height="1600">
       <figcaption>Sur ordinateur : un fil qui s’explique, à côté des annonces du club, triées par date et non par popularité.</figcaption>
     </figure>
+
+    <h3 style="margin-top:72px; font-size:26px">Au-delà du premier produit</h3>
+    <p class="note" style="margin-top:8px">Des perspectives, pas des engagements : le premier produit reste centré, chaque piste sera testée si le terrain la demande.</p>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>Algorithmes partagés</h3><p>Créer, inspecter, partager et télécharger des algorithmes de fil, comme on partage un thème.</p></div>
+      <div class="card"><h3>Marketplace gratuite</h3><p>Thèmes, algorithmes, widgets, routines. Vendre des fonctionnalités y est interdit ; les créateurs sont récompensés autrement.</p></div>
+      <div class="card"><h3>Décentralisable en deux clics</h3><p>Centralisé par défaut. Héberger soi-même ses données, ou des copies vérifiées des contenus publics.</p></div>
+      <div class="card"><h3>Un univers de jeux</h3><p>Les Archives : roguelite, classes, cosmétiques. Jamais pay-to-win, jamais nécessaire pour utiliser le réseau.</p></div>
+    </div>
   </div>
 </section>
 
@@ -292,14 +302,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     </div>
     <h3 style="margin-top:64px; font-size:26px">L’équipe fondatrice</h3>
     <div class="roles" style="margin-top:24px">
-      <div class="role"><span class="k">Data · full-stack</span><h3>Andy Lopez</h3><p>Data analysis et développement full-stack.</p><p class="req"><a href="https://www.linkedin.com/in/andy-lopez-b88049296/">LinkedIn</a></p></div>
-      <div class="role"><span class="k">Infra · SRE · sécurité · data</span><h3>Samuel Baptista</h3><p>Infra, SRE, cloud, DevOps, sécurité et data analysis.</p><p class="req"><a href="https://www.linkedin.com/in/samuel-baptista-232b76200/">LinkedIn</a></p></div>
-      <div class="role"><span class="k">Infra · SRE · sécurité</span><h3>Morgan Guichard</h3><p>Infra, SRE, cloud, DevOps et sécurité.</p><p class="req"><a href="https://www.linkedin.com/in/morgan-guichard/">LinkedIn</a></p></div>
+      <div class="role"><span class="k">Data · full-stack</span><h3>Andy Lopez</h3><p>Une partie du back-end et du front-end, analyse des usages. En binôme avec le ou la partenaire back-end.</p><p class="req"><a href="https://www.linkedin.com/in/andy-lopez-b88049296/">LinkedIn</a></p></div>
+      <div class="role"><span class="k">Infra · SRE · sécurité · data</span><h3>Samuel Baptista</h3><p>Exploitation, sécurité, mesures d’usage, suivi des coûts d’infrastructure.</p><p class="req"><a href="https://www.linkedin.com/in/samuel-baptista-232b76200/">LinkedIn</a></p></div>
+      <div class="role"><span class="k">Infra · SRE · sécurité</span><h3>Morgan Guichard</h3><p>Hébergement dans l’UE, déploiement, sécurité, export des données.</p><p class="req"><a href="https://www.linkedin.com/in/morgan-guichard/">LinkedIn</a></p></div>
     </div>
     <p class="note">Tout le reste s’apprend sur le projet : temps réel, accessibilité, recommandation, RGPD appliqué, infrastructure sous forme de code.</p>
     <div class="contact">
       <div><h3>Intéressé·e ?</h3><p>Viens nous parler pendant le Mercato, ou écris-nous.</p></div>
-      <a class="btn" href="[LIEN DE CONTACT]">Nous contacter</a>
+      <a class="btn" href="mailto:morgan.guichard@epitech.eu?subject=Grimoire%20%E2%80%94%20Mercato">Nous contacter</a>
     </div>
   </div>
 </section>
