@@ -56,6 +56,9 @@ td:first-child { font-weight: 700; color: #F4F4F0; white-space: nowrap; }
 .pill.y { background: #F2E35B; color: #121212; border-color: #F2E35B; }
 .bar { height: 12px; border-radius: 6px; background: #2A2A28; overflow: hidden; }
 .bar i { display: block; height: 100%; background: #F2E35B; }
+.vis .card { min-height: 270px; padding: 26px 24px; }
+.vis .card b { font-size: 22px; margin-bottom: 14px; }
+.vis .card span { font-size: 17.5px; line-height: 1.5; }
 .ph { min-height: 420px; border: 2px dashed #5C5C58; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #8A8A84; font-family: 'JetBrains Mono', monospace; font-size: 15px; text-align: center; padding: 20px; }
 </style>
 </head>
@@ -110,7 +113,7 @@ td:first-child { font-weight: 700; color: #F4F4F0; white-space: nowrap; }
       </table>
     </div>
     <div style="display:flex; flex-direction:column; gap:22px">
-      <div><div class="k" style="margin-bottom:10px">Entretiens externes</div><div class="bar" style="background:#DDDDD6"><i style="width:0%"></i></div><p class="mono" style="margin-top:8px; font-size:15px">[N] / 10 visés · mettre à jour le jour J</p></div>
+      <div><div class="k" style="margin-bottom:10px">Entretiens externes</div><div class="bar" style="background:#DDDDD6"><i style="width:0%"></i></div><p class="mono" style="margin-top:8px; font-size:15px">0 / 10 visés · campagne d’entretiens en décembre</p></div>
       <div class="card"><b>Limite assumée</b><p>L’unique source est un membre de l’équipe : biais de confirmation possible. Ces signaux justifient nos questions d’entretien, pas nos conclusions.</p></div>
       <div class="card"><b>Méthode</b><p>Mom Test : des faits passés, pas des intentions. Notes anonymisées dans docs/ideation/field-evidence/.</p></div>
     </div>
@@ -281,7 +284,24 @@ td:first-child { font-weight: 700; color: #F4F4F0; white-space: nowrap; }
   <div class="foot"><span>Grimoire · pitch T7</span><span>14</span></div>
 </section>
 
-<!-- 15 · Équipe -->
+<!-- 15 · Vision -->
+<section class="s">
+  <div class="k">Au-delà du MVP · perspectives, non engagées</div>
+  <h2>Un réseau où <span class="hl">tout se choisit.</span></h2>
+  <div class="body g4 vis" style="gap:20px; margin-top:40px">
+    <div class="card"><b>Algorithmes partagés</b><span>Créer, inspecter, partager et télécharger des algorithmes de fil, comme on partage un thème.</span></div>
+    <div class="card"><b>Marketplace gratuite</b><span>Thèmes, algorithmes, widgets, routines. Vendre des fonctionnalités y est interdit ; les créateurs sont récompensés autrement.</span></div>
+    <div class="card"><b>Décentralisable en deux clics</b><span>Centralisé par défaut. Héberger soi-même ses données, ou des copies vérifiées des contenus publics.</span></div>
+    <div class="card"><b>Un univers de jeux</b><span>Les Archives : roguelite, classes, cosmétiques en Orbes. Jamais pay-to-win, jamais nécessaire pour utiliser le réseau.</span></div>
+  </div>
+  <div style="display:grid; grid-template-columns: 1fr 1.1fr; gap:28px; margin-top:28px; align-items:center">
+    <p class="lead" style="font-size:19px">De quoi occuper une équipe de sept bien au-delà de T10. Le MVP reste centré ; ces pistes sont testées une à une, si le terrain les demande.</p>
+    <p class="cap" style="margin:0">Pas de publicité ciblée, pas de fonctionnalité payante, pas de loot box payante. Les Orbes s’achètent ou se gagnent, mais ne se reconvertissent pas en argent (faisabilité, §4).</p>
+  </div>
+  <div class="foot"><span>Grimoire · pitch T7</span><span>15</span></div>
+</section>
+
+<!-- 16 · Équipe -->
 <section class="s">
   <div class="k">Mercato</div>
   <h2>On cherche quatre partenaires.</h2>
@@ -293,28 +313,28 @@ td:first-child { font-weight: 700; color: #F4F4F0; white-space: nowrap; }
     <div class="card"><div class="pill">Moyenne</div><b style="margin-top:12px">Données et recommandation</b><span>Fils par intentions, démarrage à froid, transparence.</span></div>
     <div class="card" style="border-style:dashed"><div class="pill">Déjà couvert</div><b style="margin-top:12px">Infra, SRE, sécurité, data</b><span>Portés par les trois fondateurs.</span></div>
   </div>
-  <div class="foot"><span>docs/recruitment/job-descriptions/</span><span>15</span></div>
+  <div class="foot"><span>docs/recruitment/job-descriptions/</span><span>16</span></div>
 </section>
 
-<!-- 16 · Fondateurs -->
+<!-- 17 · Fondateurs -->
 <section class="s light">
   <div class="k">Les fondateurs</div>
   <h2>Qui porte Grimoire.</h2>
   <div class="body g3">
-    <div class="card"><b style="font-size:26px">Andy Lopez</b><div class="sig" style="margin-top:4px">Data analysis · full-stack</div><p style="margin-top:18px">[Parcours, ce qu’Andy apporte au projet, ce qu’Andy veut apprendre]</p><p class="mono" style="margin-top:18px; font-size:13px">linkedin.com/in/andy-lopez-b88049296</p></div>
-    <div class="card"><b style="font-size:26px">Samuel Baptista</b><div class="sig" style="margin-top:4px">Infra · SRE · cloud · DevOps · sécurité · data</div><p style="margin-top:18px">[Parcours, ce que Samuel apporte au projet, ce que Samuel veut apprendre]</p><p class="mono" style="margin-top:18px; font-size:13px">linkedin.com/in/samuel-baptista-232b76200</p></div>
-    <div class="card"><b style="font-size:26px">Morgan Guichard</b><div class="sig" style="margin-top:4px">Infra · SRE · cloud · DevOps · sécurité</div><p style="margin-top:18px">[Parcours, ce que Morgan apporte au projet, ce que Morgan veut apprendre]</p><p class="mono" style="margin-top:18px; font-size:13px">linkedin.com/in/morgan-guichard</p></div>
+    <div class="card"><b style="font-size:26px">Andy Lopez</b><div class="sig" style="margin-top:4px">Data analysis · full-stack</div><p style="margin-top:18px">Une partie du back-end et du front-end, analyse des usages. En binôme avec le ou la partenaire back-end.</p><p class="mono" style="margin-top:18px; font-size:13px">linkedin.com/in/andy-lopez-b88049296</p></div>
+    <div class="card"><b style="font-size:26px">Samuel Baptista</b><div class="sig" style="margin-top:4px">Infra · SRE · cloud · DevOps · sécurité · data</div><p style="margin-top:18px">Exploitation, sécurité, mesures d’usage. Suivi des coûts d’infrastructure chiffrés dans la faisabilité.</p><p class="mono" style="margin-top:18px; font-size:13px">linkedin.com/in/samuel-baptista-232b76200</p></div>
+    <div class="card"><b style="font-size:26px">Morgan Guichard</b><div class="sig" style="margin-top:4px">Infra · SRE · cloud · DevOps · sécurité</div><p style="margin-top:18px">Hébergement dans l’UE, déploiement, sécurité. Export des données et conformité RGPD côté technique.</p><p class="mono" style="margin-top:18px; font-size:13px">linkedin.com/in/morgan-guichard</p></div>
   </div>
-  <p class="lead" style="margin-top:28px; font-size:19px">Infra, exploitation, sécurité et data sont couvertes dès le départ. Ce qui manque : <span class="hl">le design et les interfaces.</span></p>
-  <div class="foot"><span>Chaque fondateur se présente aussi comme Free Agent</span><span>16</span></div>
+  <p class="lead" style="margin-top:28px; font-size:19px">Tous trois portent le rôle de Product Owner et la découverte terrain. Infra, exploitation, sécurité et data sont couvertes dès le départ. Ce qui manque : <span class="hl">le design et les interfaces.</span></p>
+  <div class="foot"><span>Chaque fondateur se présente aussi comme Free Agent</span><span>17</span></div>
 </section>
 
-<!-- 17 · Fin -->
+<!-- 18 · Fin -->
 <section class="s" style="justify-content:center; align-items:center; text-align:center">
   <div class="logo" style="font-size:96px"><span>[</span><span class="g">g</span><span>]</span><span style="margin-left:28px">grimoire</span></div>
   <p class="mono" style="margin-top:40px; font-size:28px">Your network. Your rules. <span class="hl">Your experience.</span></p>
-  <p class="cap" style="margin-top:36px; font-size:17px">Cadrage, faisabilité, maquette, teaser et fiches de poste dans le dépôt du projet.</p>
-  <div class="foot"><span>Merci · questions</span><span>17</span></div>
+  <p class="cap" style="margin-top:36px; font-size:17px">Cadrage, faisabilité, maquette interactive, teaser (1 min 24) et fiches de poste : dans le dépôt et sur la vitrine du projet.</p>
+  <div class="foot"><span>Merci · questions</span><span>18</span></div>
 </section>
 
 </body>
