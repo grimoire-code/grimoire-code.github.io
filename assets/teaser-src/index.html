@@ -14,6 +14,15 @@ body { font-family: Inter, sans-serif; color: #F4F4F0; }
 .glow { position: absolute; left: 560px; top: 520px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; opacity: 0; }
 #glowWarm { background: radial-gradient(closest-side, rgba(255,140,50,0.16), rgba(255,140,50,0)); }
 #glowCool { background: radial-gradient(closest-side, rgba(90,140,255,0.13), rgba(90,140,255,0)); }
+#glowSea { background: radial-gradient(closest-side, rgba(70,200,200,0.15), rgba(70,200,200,0)); }
+.pzi { position: absolute; left: 0; width: 390px; height: 684px; overflow: hidden; background: #04131F; }
+.pzi video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pzi img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.broll { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; z-index: 20; background: #000; }
+#club { position: absolute; inset: 0; opacity: 0; }
+#club video { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+#club .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,11,10,.94) 0%, rgba(12,11,10,.82) 42%, rgba(12,11,10,.35) 78%, rgba(12,11,10,.2) 100%); }
+.tap { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: rgba(4,32,46,.22); border: 2px solid #04202E; opacity: 0; z-index: 4; }
 #glowY { background: radial-gradient(closest-side, rgba(242,227,91,0.09), rgba(242,227,91,0)); }
 
 #cam { position: absolute; inset: 0; perspective: 1800px; }
@@ -50,11 +59,16 @@ body { font-family: Inter, sans-serif; color: #F4F4F0; }
   <div class="glow" id="glowWarm"></div>
   <div class="glow" id="glowCool"></div>
   <div class="glow" id="glowY"></div>
+  <div class="glow" id="glowSea"></div>
 
   <div id="cam"><div id="tilt">
     <div id="phone">
       <div class="frame"></div>
       <div class="screen">
+        <img class="s" id="pzhead" src="assets/pz-head.jpg" alt="" style="height: 160px;">
+        <div class="feedwin" id="pzwin"><div id="pzstrip" style="position: absolute; left: 0; top: 0; width: 390px; height: 5472px;"><div class="pzi" style="top: 0px;"><video id="pv0" src="assets/flow/pause-p1.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-0.png" alt=""></div><div class="pzi" style="top: 684px;"><video id="pv1" src="assets/flow/pause-p2.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-1.png" alt=""></div><div class="pzi" style="top: 1368px;"><video id="pv2" src="assets/flow/pause-p3.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-2.png" alt=""></div><div class="pzi" style="top: 2052px;"><video id="pv3" src="assets/flow/pause-p4.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-3.png" alt=""></div><div class="pzi" style="top: 2736px;"><video id="pv4" src="assets/flow/pause-p5.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-4.png" alt=""></div><div class="pzi" style="top: 3420px;"><video id="pv5" src="assets/flow/pause-p6.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-5.png" alt=""></div><div class="pzi" style="top: 4104px;"><video id="pv6" src="assets/flow/pause-p7.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-6.png" alt=""></div><div class="pzi" style="top: 4788px;"><video id="pv7" src="assets/flow/pause-p8.mp4" muted playsinline preload="auto"></video><img src="assets/pz-chrome-7.png" alt=""></div></div></div>
+        <img class="s" id="pzrem" src="assets/pz-rem-card.png" alt="" style="top: 160px; height: 684px;">
+        <div class="tap" id="tap" style="left: 77px; top: 241px;"></div>
         <canvas id="gA" width="780" height="1688" style="top: 0; width: 390px; height: 844px;"></canvas>
         <div class="toast" id="toast1"><div class="who">Inès · Club Jeux</div><div class="msg">Tu viens au tournoi vendredi ?</div></div>
 
@@ -85,6 +99,9 @@ body { font-family: Inter, sans-serif; color: #F4F4F0; }
     </div>
   </div></div>
 
+  <div class="cap" id="c0a"><div class="time r">21 h 40</div><div class="line r">Envie de scroller sans fin&nbsp;? Vas-y.</div></div>
+  <div class="cap" id="c0b"><div class="line r">Des chats, des séries, des concerts.</div><div class="sub r">Ton fil Pause, en thème Océan. Rien pour te faire réagir.</div></div>
+  <div class="cap" id="c0c"><div class="line r">La limite, c’est toi qui la fixes.</div><div class="sub r">Un rappel à 45 min, parce que tu l’as demandé.</div></div>
   <div class="cap" id="c1"><div class="time r">22 h 14</div><div class="line r">Un message arrive en pleine partie.</div></div>
   <div class="cap" id="c2"><div class="time r">22 h 15</div><div class="line r">Pour répondre, il faut changer d’application.</div></div>
   <div class="cap" id="c3"><div class="time r">8 h 30</div><div class="line r">Une heure à trier son fil.</div><div class="sub r">Pour une veille déjà dépassée le lendemain.</div></div>
@@ -111,6 +128,7 @@ body { font-family: Inter, sans-serif; color: #F4F4F0; }
     <div class="big r"><span class="hl">Tes données</span>, exportables.</div>
   </div>
 
+  <div id="club"><video id="vclub" src="assets/flow/broll-club.mp4" muted playsinline preload="auto"></video><div class="shade"></div></div>
   <div class="left" id="join" style="opacity: 0;">
     <div class="time r">Phase 2 · Mercato</div>
     <div class="big r">Trois fondateurs.<br>Quatre places.</div>
@@ -123,16 +141,24 @@ body { font-family: Inter, sans-serif; color: #F4F4F0; }
     <div class="mono" id="eline" style="margin-top: 46px; font-size: 32px; color: #C9C9C2;">Your network. Your rules. Your experience.</div>
     <div class="mono" id="esub" style="margin-top: 26px; font-size: 20px; color: #8A8A84; letter-spacing: .08em; text-transform: uppercase;">Projet de fin d’études · Epitech</div>
   </div>
+  <video class="broll" id="bsofa" src="assets/flow/broll-sofa.mp4" muted playsinline preload="auto"></video>
+  <video class="broll" id="bgamer" src="assets/flow/broll-gamer.mp4" muted playsinline preload="auto"></video>
+  <video class="broll" id="bdesk" src="assets/flow/broll-desk.mp4" muted playsinline preload="auto"></video>
 </div>
 
 <script src="game.js"></script>
 <script>
-const DURATION = 84;
+const DURATION = 94; // length before the b-roll shots are inserted
+// b-roll shots inserted in the timeline: [time in the 94 s timeline, duration]
+const GAPS = [[0, 3.4], [10.2, 3.6], [19.1, 3.2]];
+const remap = (t) => t + GAPS.reduce((a, [g, d]) => a + (t >= g ? d : 0), 0);
+let OFF = 0; // seconds added to every keyframe: the doomscroll opening comes first, the rest follows
 const OUT = 'cubic-bezier(.16,1,.3,1)';
 const INOUT = 'cubic-bezier(.65,0,.35,1)';
 const SOFT = 'cubic-bezier(.45,0,.25,1)';
 const $ = (id) => document.getElementById(id);
-function T(el, frames) {
+function T(el, frames, absolute = false) {
+  frames = frames.map(([t, css]) => [absolute ? t : remap(t + OFF), css]);
   const t0 = frames[0][0], t1 = frames[frames.length - 1][0], span = Math.max(t1 - t0, 0.001);
   el.animate(frames.map(([t, css]) => ({ easing: INOUT, ...css, offset: (t - t0) / span })), { delay: t0 * 1000, duration: span * 1000, fill: 'both' });
 }
@@ -159,24 +185,54 @@ function push(el, a, b, fo = 0.3) {
 }
 const Z = (s, ox, oy) => ({ transform: `scale(${s})`, transformOrigin: `${ox}px ${oy}px` });
 T($('cam'), [
-  [0.4, { ...Z(1.14, 560, 560), easing: SOFT }], [5.2, Z(1.0, 560, 560)],
-  [33.0, { ...Z(1.0, 554, 330), easing: SOFT }], [33.8, Z(1.45, 554, 330)], [35.6, { ...Z(1.45, 554, 330), easing: SOFT }], [36.4, Z(1.0, 554, 330)],
-  [54.4, { ...Z(1.0, 554, 800), easing: SOFT }], [55.2, Z(1.34, 554, 800)], [57.8, { ...Z(1.34, 554, 800), easing: SOFT }], [58.6, Z(1.0, 554, 800)],
-  [60.6, { ...Z(1.0, 554, 215), easing: SOFT }], [61.4, Z(1.42, 554, 215)], [62.8, { ...Z(1.42, 554, 215), easing: SOFT }], [63.5, Z(1.0, 554, 215)],
-  [84, Z(1.0, 554, 215)]
+  [0.3, { ...Z(1.12, 560, 520), easing: SOFT }], [3.2, Z(1.0, 560, 520)],
+  [6.8, { ...Z(1.0, 554, 290), easing: SOFT }], [7.6, Z(1.36, 554, 290)], [8.9, { ...Z(1.36, 554, 290), easing: SOFT }], [9.7, Z(1.0, 554, 290)],
+  [10.2, { ...Z(1.0, 560, 560), easing: SOFT }],
+  [10.6, { ...Z(1.14, 560, 560), easing: SOFT }], [15.2, Z(1.0, 560, 560)],
+  [43.0, { ...Z(1.0, 554, 330), easing: SOFT }], [43.8, Z(1.45, 554, 330)], [45.6, { ...Z(1.45, 554, 330), easing: SOFT }], [46.4, Z(1.0, 554, 330)],
+  [64.4, { ...Z(1.0, 554, 800), easing: SOFT }], [65.2, Z(1.34, 554, 800)], [67.8, { ...Z(1.34, 554, 800), easing: SOFT }], [68.6, Z(1.0, 554, 800)],
+  [70.6, { ...Z(1.0, 554, 215), easing: SOFT }], [71.4, Z(1.42, 554, 215)], [72.8, { ...Z(1.42, 554, 215), easing: SOFT }], [73.5, Z(1.0, 554, 215)],
+  [94.0, Z(1.0, 554, 215)]
 ]);
+// 0 · doomscroll on casual content: the Pause feed, Océan theme, a reminder the user chose
+show($('glowSea'), 0.6, 9.6, 0.8, 0.8);
+show($('pzhead'), 0.01, 10.0, 0.01, 0.4);
+show($('pzwin'), 0.01, 10.0, 0.01, 0.4);
+{
+  const H = 684, SNAP = 'cubic-bezier(.3,0,.12,1)';
+  const sw = [[2.0, 0.36], [3.1, 0.32], [4.0, 0.28], [4.75, 0.25], [5.35, 0.21], [5.85, 0.19], [6.3, 0.2]];
+  const pos = [[0.3, { transform: 'translateY(0px)', easing: 'linear' }]];
+  const blur = [[0.3, { filter: 'blur(0px)', easing: 'linear' }]];
+  sw.forEach(([t, d], k) => {
+    pos.push([t, { transform: `translateY(${-k * H}px)`, easing: SNAP }], [t + d, { transform: `translateY(${-(k + 1) * H}px)`, easing: 'linear' }]);
+    blur.push([t, { filter: 'blur(0px)' }], [t + d * 0.45, { filter: `blur(${(1.2 + k * 0.35).toFixed(2)}px)` }], [t + d, { filter: 'blur(0px)', easing: 'linear' }]);
+  });
+  T($('pzstrip'), pos);
+  T($('pzwin'), blur);
+}
+T($('pzrem'), [[6.55, { opacity: 0, transform: 'translateY(-10px)', easing: OUT }], [6.95, { opacity: 1, transform: 'translateY(0)' }], [8.95, { opacity: 1, transform: 'translateY(0)', easing: INOUT }], [9.25, { opacity: 0, transform: 'translateY(0)' }]]);
+T($('tap'), [[8.45, { opacity: 0, transform: 'scale(0.4)', easing: OUT }], [8.6, { opacity: 0.9, transform: 'scale(0.8)' }], [8.95, { opacity: 0, transform: 'scale(1.25)' }]]);
+C('c0a', 0.9, 3.5);
+C('c0b', 3.8, 6.3);
+C('c0c', 6.7, 9.5);
+
+OFF = 10.0;
 // ambient glow follows the mood of each scene
 show($('glowWarm'), 1.0, 8.6, 1.0, 0.8); show($('glowWarm'), 47.0, 59.4, 1.0, 0.8);
 show($('glowCool'), 10.0, 16.4, 0.8, 0.8);
 show($('glowY'), 23.0, 45.8, 1.0, 1.0); show($('glowY'), 60.2, 67.6, 0.8, 0.8);
 
 // phone presence (hidden for title, values, join, end)
-T($('phone'), [
-  [0.3, { opacity: 0, transform: 'scale(1.08) translateY(40px)', easing: OUT }], [1.3, { opacity: 1, transform: 'scale(1.08) translateY(0)' }],
-  [16.6, { opacity: 1, transform: 'scale(1.08) translateY(0)', easing: 'cubic-bezier(.5,0,.75,0)' }], [17.2, { opacity: 0, transform: 'scale(1.08) translateY(-30px)' }],
-  [21.5, { opacity: 0, transform: 'scale(1.08) translateY(50px)', easing: OUT }], [22.4, { opacity: 1, transform: 'scale(1.08) translateY(0)' }],
-  [67.6, { opacity: 1, transform: 'scale(1.08) translateY(0)', easing: 'cubic-bezier(.5,0,.75,0)' }], [68.2, { opacity: 0, transform: 'scale(1.08) translateY(-30px)' }]
-]);
+{ // explicit times: the phone stays on screen from the doomscroll to the lost game
+  const keep = OFF; OFF = 0;
+  T($('phone'), [
+    [0.0, { opacity: 0, transform: 'scale(1.08) translateY(40px)', easing: OUT }], [0.9, { opacity: 1, transform: 'scale(1.08) translateY(0)' }],
+    [26.6, { opacity: 1, transform: 'scale(1.08) translateY(0)', easing: 'cubic-bezier(.5,0,.75,0)' }], [27.2, { opacity: 0, transform: 'scale(1.08) translateY(-30px)' }],
+    [31.5, { opacity: 0, transform: 'scale(1.08) translateY(50px)', easing: OUT }], [32.4, { opacity: 1, transform: 'scale(1.08) translateY(0)' }],
+    [77.6, { opacity: 1, transform: 'scale(1.08) translateY(0)', easing: 'cubic-bezier(.5,0,.75,0)' }], [78.2, { opacity: 0, transform: 'scale(1.08) translateY(-30px)' }]
+  ]);
+  OFF = keep;
+}
 
 // A · the lost game (live canvas)
 show($('gA'), 0.4, 8.8, 0.01, 0.4);
@@ -249,20 +305,40 @@ T($('end'), [[80.0, { opacity: 0, transform: 'scale(1.04)', easing: OUT }], [81.
 T($('eline'), [[80.6, { opacity: 0, transform: 'translateY(14px)', easing: OUT }], [81.4, { opacity: 1, transform: 'translateY(0)' }]]);
 T($('esub'), [[81.0, { opacity: 0 }], [81.8, { opacity: 1 }]]);
 
+// b-roll: sofa (opening), interrupted player, morning desk — absolute times in the final timeline
+const BR = [['bsofa', 0, 3.4], ['bgamer', 13.6, 17.2], ['bdesk', 26.1, 29.3]];
+BR.forEach(([id, a, b]) => T($(id), [[a, { opacity: a === 0 ? 0 : 0, easing: OUT }], [a + (a === 0 ? 0.4 : 0.22), { opacity: 1 }], [b - 0.3, { opacity: 1, easing: INOUT }], [b, { opacity: 0 }]], true));
+T($('club'), [[remap(83.9), { opacity: 0 }], [remap(84.6), { opacity: 1 }], [remap(89.5), { opacity: 1 }], [remap(90.0), { opacity: 0 }]], true);
+const VIDS = [
+  ...BR.map(([id, a, b]) => ({ el: $(id), a, b, rate: 1 })),
+  { el: $('vclub'), a: remap(83.9), b: remap(90.0), rate: 0.66 },
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => ({ el: $('pv' + k), a: remap(0), b: remap(10.4), rate: 1, loop: true }))
+];
+
 const anims = document.getAnimations();
 anims.forEach((a) => a.pause());
 let gA = null, gF = null;
-window.DURATION = DURATION;
-window.seek = (t) => new Promise((r) => {
+window.DURATION = remap(DURATION);
+window.seek = async (t) => {
   anims.forEach((a) => { a.currentTime = t * 1000; });
-  if (t >= 0.2 && t <= 9.4) gA.draw(Math.max(0, t - 0.4));
-  if (t >= 46.0 && t <= 60.0) gF.draw(Math.max(0, t - 46.2));
-  requestAnimationFrame(() => requestAnimationFrame(r));
-});
+  const waits = [];
+  for (const v of VIDS) {
+    if (t < v.a - 0.2 || t > v.b + 0.2) continue;
+    const d = v.el.duration || 4;
+    let lt = Math.max(0, t - v.a) * v.rate;
+    lt = v.loop ? lt % (d - 0.05) : Math.min(lt, d - 0.05);
+    if (Math.abs(v.el.currentTime - lt) > 0.002) waits.push(new Promise((r) => { v.el.addEventListener('seeked', r, { once: true }); v.el.currentTime = lt; }));
+  }
+  await Promise.all(waits);
+  if (t >= remap(10.2) && t <= remap(19.05)) gA.draw(Math.max(0, t - remap(10.4)));
+  if (t >= remap(56.0) && t <= remap(70.0)) gF.draw(Math.max(0, t - remap(56.2)));
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
 window.ready = (async () => {
   await document.fonts.ready;
   await Promise.all(['700 12px Cinzel', '900 12px Inter', '800 12px Inter', '500 12px "JetBrains Mono"', '600 12px Inter'].map((f) => document.fonts.load(f)));
   await Promise.all([...document.images].map((i) => (i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))));
+  await Promise.all([...document.querySelectorAll('video')].map((v) => (v.readyState >= 2 ? 1 : new Promise((r) => { v.addEventListener('loadeddata', r, { once: true }); v.load(); }))));
   gA = GrimoireGame.create($('gA'), { layout: 'full', script: 'lose', dpr: 2 });
   gF = GrimoireGame.create($('gF'), { layout: 'panel', script: 'win', dpr: 2 });
 })();
@@ -272,7 +348,7 @@ if (new URLSearchParams(location.search).has('play')) {
     const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.body.style.transformOrigin = '0 0'; document.body.style.transform = `scale(${k})`; document.documentElement.style.overflow = 'hidden'; };
     fit(); addEventListener('resize', fit);
     const t0 = performance.now();
-    const loop = () => { window.seek(((performance.now() - t0) / 1000) % DURATION); };
+    const loop = () => { window.seek(((performance.now() - t0) / 1000) % window.DURATION); };
     setInterval(loop, 1000 / 30);
   });
 }

@@ -1,0 +1,4 @@
+# Exports lourds du teaser (master sans perte) et fichiers Google Flow bruts
+/exports/
+/*.zip
+/*.mp4
