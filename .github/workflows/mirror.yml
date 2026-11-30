@@ -1,0 +1,53 @@
+name: Miroir vers le dépôt Epitech
+
+# grimoire-code/grimoire-code.github.io est le dépôt de référence.
+# Chaque push (et chaque suppression de branche) est recopié dans le dépôt Epitech,
+# branches et tags compris. Ne rien pousser directement côté Epitech : ce serait écrasé.
+#
+# Réglages du dépôt grimoire-code :
+#   variable MIRROR_URL      git@github.com:EpitechMscProPromo2028/T-ESP-700-MPL-7-1-esp_700-8.git
+#   secret   SSH_PRIVATE_KEY clé privée d'un compte qui peut pousser dans le dépôt Epitech
+
+on:
+  push:
+    branches-ignore:
+      - "ga-ignore-*"
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  push_to_mirror:
+    name: Miroir
+    if: ${{ github.actor != 'github-actions[bot]' && startsWith(github.repository, 'grimoire-code/') && vars.MIRROR_URL != '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Récupérer tout l'historique
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Pousser vers le dépôt Epitech
+        uses: pixta-dev/repository-mirroring-action@674e65a7d483ca28dafaacba0d07351bdcc8bd75 # v1
+        with:
+          target_repo_url: ${{ vars.MIRROR_URL }}
+          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Résumé
+        if: always()
+        env:
+          MIRROR_STATUS: ${{ job.status }}
+        run: |
+          if [ "$MIRROR_STATUS" = success ]; then
+            echo '## Miroir à jour' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Le dépôt Epitech reflète maintenant ce dépôt.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## Échec du miroir' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Voir les journaux du job (clé SSH, variable MIRROR_URL).' >> "$GITHUB_STEP_SUMMARY"
+          fi
