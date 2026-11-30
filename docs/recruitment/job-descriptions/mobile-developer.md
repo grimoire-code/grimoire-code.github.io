@@ -1,6 +1,6 @@
 # Développeur·se mobile
 
-**Priorité : moyenne · Une place, éventuellement partagée avec le front-end**
+**Priorité : haute · Une place, éventuellement partagée avec le front-end**
 
 ## Ta mission
 

@@ -1,6 +1,6 @@
 # Ingénieur·e données et recommandation
 
-**Priorité : moyenne · Une place**
+**Priorité : moyenne · Une place, éventuellement partagée avec le back-end. Les fondateurs apportent la data analysis ; il manque la recommandation.**
 
 ## Ta mission
 

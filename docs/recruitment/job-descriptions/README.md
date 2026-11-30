@@ -1,21 +1,31 @@
 # Grimoire — Profils recherchés pour le Mercato
 
-Grimoire est un réseau social open source où chacun choisit ce qu'il voit, comment, pourquoi et à quel moment, et garde la main sur ses données. Après la phase d'idéation, il faut une équipe d'environ **sept personnes**, dont les deux fondateurs, pour concevoir (T8) puis construire (T9 et T10) le MVP.
+Grimoire est un réseau social open source où chacun choisit ce qu'il voit, comment, pourquoi et à quel moment, et garde la main sur ses données. Après la phase d'idéation, il faut une équipe d'environ **sept personnes**, dont les trois fondateurs, pour concevoir (T8) puis construire (T9 et T10) le MVP.
 
 Chaque profil découle d'un besoin identifié dans l'[étude de faisabilité](../../ideation/feasibility.md). Chaque fiche distingue les **prérequis**, attendus dès l'arrivée, des **compétences qui s'acquièrent sur le projet**.
 
-## Les profils
+## L'équipe fondatrice
+
+| Fondateur | Compétences | Apport au projet |
+|---|---|---|
+| Andy Lopez ([LinkedIn](https://www.linkedin.com/in/andy-lopez-b88049296/)) | Data analysis, développement full-stack | Une partie du back-end et du front-end, analyse des usages |
+| Samuel Baptista ([LinkedIn](https://www.linkedin.com/in/samuel-baptista-232b76200/)) | Infra, SRE, cloud, DevOps, sécurité, data analysis | Exploitation, sécurité, mesures d'usage |
+| Morgan Guichard ([LinkedIn](https://www.linkedin.com/in/morgan-guichard/)) | Infra, SRE, cloud, DevOps, sécurité | Hébergement, déploiement, sécurité |
+
+Les fondateurs portent aussi le rôle de Product Owner. L'infrastructure, l'exploitation et la sécurité sont donc couvertes ; il manque surtout la conception produit et le développement des interfaces.
+
+## Les profils recherchés
 
 | Profil | Priorité | Besoin d'origine dans la faisabilité |
 |---|---|---|
 | [Product designer UI/UX](product-designer.md) | Haute | Dual View sur petit écran, recommandations expliquées, entretiens utilisateurs |
 | [Développeur·se front-end web](frontend-developer.md) | Haute | Dual View, interface modulable, accessibilité |
+| [Développeur·se mobile](mobile-developer.md) | Haute | Distribution mobile, notifications push, règles des magasins d'applications |
 | [Développeur·se back-end](backend-developer.md) | Haute | Graphe social, messages, export des données, modération |
-| [Développeur·se mobile](mobile-developer.md) | Moyenne | Distribution mobile, notifications push, règles des magasins d'applications |
 | [Ingénieur·e données et recommandation](data-recommendation-engineer.md) | Moyenne | Fils par profils et intentions, démarrage à froid, transparence (DSA, art. 27) |
-| [Ingénieur·e DevOps et sécurité](devops-security-engineer.md) | Moyenne | Coûts des médias, hébergement dans l'UE, sécurité, RGPD |
+| [Ingénieur·e DevOps et sécurité](devops-security-engineer.md) | Couvert par les fondateurs | Coûts des médias, hébergement dans l'UE, sécurité, RGPD |
 
-Six profils pour environ cinq places : les fondateurs portent le rôle de Product Owner et couvrent une partie des besoins. Un même partenaire peut répondre à deux fiches voisines (par exemple front-end et mobile). La répartition finale dépendra des candidatures.
+Environ quatre places pour cinq profils ouverts. Un même partenaire peut répondre à deux fiches voisines (par exemple front-end et mobile, ou back-end et recommandation). La fiche DevOps reste en référence : elle ne sera ouverte que si l'équipe fondatrice a besoin de renfort. La répartition finale dépendra des candidatures.
 
 ## Ce qui vaut pour tous
 

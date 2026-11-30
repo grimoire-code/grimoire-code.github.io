@@ -1,6 +1,6 @@
 # Développeur·se back-end
 
-**Priorité : haute · Une place**
+**Priorité : haute · Une place, en binôme avec Andy Lopez (fondateur, full-stack)**
 
 ## Ta mission
 

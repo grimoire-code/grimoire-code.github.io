@@ -1,6 +1,6 @@
 # Ingénieur·e DevOps et sécurité
 
-**Priorité : moyenne · Une place**
+**Priorité : basse · Couvert par les fondateurs (Samuel Baptista, Morgan Guichard). Fiche ouverte seulement en cas de besoin de renfort.**
 
 ## Ta mission
 
