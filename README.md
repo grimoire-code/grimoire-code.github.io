@@ -22,7 +22,8 @@ Grimoire est un projet de réseau social open source où chacun garde la main su
 | [docs/ideation/feasibility.md](docs/ideation/feasibility.md) | Étude de faisabilité technique, juridique et économique, et hypothèse la plus risquée |
 | [docs/recruitment/job-descriptions/](docs/recruitment/job-descriptions/) | Profils recherchés pour le Mercato : six fiches, prérequis et compétences à acquérir |
 | [assets/branding/](assets/branding/) | Logo, bannière et charte graphique |
-| [presentations/](presentations/) | Support de soutenance *(à venir)* |
+| [presentations/pitch-t7.pdf](presentations/pitch-t7.pdf) | Support de soutenance (17 diapositives), source dans [presentations/pitch-t7/](presentations/pitch-t7/) et [notes d'oral](presentations/pitch-t7-notes.md) |
+| [site/](site/) | Vitrine publique (GitHub Pages), déployée par [.github/workflows/pages.yml](.github/workflows/pages.yml) |
 | [Maquette du Dual View](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) | Maquette interactive (mobile et ordinateur) : deux panneaux indépendants, formats de fil, son, plein écran. Contenus fictifs, aucune fonctionnalité réelle |
 | [assets/prototype/dual-view.pdf](assets/prototype/dual-view.pdf) | Export PDF de la maquette : 17 états commentés, mobile et ordinateur |
 | [assets/teaser.mp4](assets/teaser.mp4) | Teaser vidéo (1 min 36) : la friction, la vision, l'appel à rejoindre l'équipe |
