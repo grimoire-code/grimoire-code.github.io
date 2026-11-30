@@ -12,6 +12,7 @@ Tout ce qu'il faut pour régénérer [`assets/teaser.mp4`](../teaser.mp4) (1 min
 | `blank.html` | Page vide qui charge `game.js`, utilisée par `tools/gamestill.mjs`. |
 | `assets/` | Captures de la maquette utilisées par le teaser (fil Pause, fil, intentions, routines, algorithme, réglages, messages). |
 | `art/pause-videos.html` | Les huit illustrations originales des vidéos du fil Pause (SVG), exportées avec `tools/svgshots.mjs`. |
+| `flow-prompts.md` | Prompts Google Flow pour générer les vidéos du fil Pause et des plans du teaser, avec les ingrédients à préparer. |
 | `tools/` | Pilote Chrome sans dépendance (`cdp.mjs`), rendu image par image (`frames.mjs`), musique procédurale (`music.py`), image fixe du jeu (`gamestill.mjs`), impression PDF (`print.mjs`). |
 
 Le jeu accepte trois mises en page (`full`, `panel`, `cine`) et quatre scripts :

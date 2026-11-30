@@ -46,6 +46,7 @@ SECTIONS = [
     ("Soutenance et médias", [
         ("presentations/pitch-t7-notes.md", "Notes d'oral du pitch"),
         ("assets/teaser-src/README.md", "Sources du teaser et du mini-jeu"),
+        ("assets/teaser-src/flow-prompts.md", "Prompts vidéo (Google Flow)"),
     ]),
     ("Contribuer", [
         ("AGENTS.md", "Règles de contribution"),
