@@ -1,17 +1,17 @@
 # Pitch T7 — notes d'oral
 
 Support : [pitch-t7.pdf](pitch-t7.pdf), généré depuis [pitch-t7/index.html](pitch-t7/index.html).
-Durée de la soutenance : 30 minutes. Le minutage ci-dessous laisse environ 10 minutes aux questions.
+Durée de la soutenance : 30 minutes. Le minutage ci-dessous (≈ 21 minutes) laisse environ 9 minutes aux questions.
 
 ## Avant le jour J
 
 - [ ] Diapo 4 : remplacer `[N] / 10` par le nombre réel d'entretiens externes et ajuster la barre (`width` en %).
 - [ ] Diapo 4 : mettre à jour l'état de H1 à H4 selon les entretiens.
-- [ ] Diapo 16 : chaque fondateur remplit son encart (présentation en tant que Free Agent).
+- [ ] Diapo 16 : Andy, Samuel et Morgan remplacent chacun le texte entre crochets de leur encart (présentation en tant que Free Agent).
 - [ ] Préparer, en accord avec les personnes interrogées, deux contacts que le jury pourra joindre.
 - [ ] Avoir la [maquette interactive](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh) ouverte, et le teaser prêt en secours.
 
-## Déroulé (≈ 20 minutes)
+## Déroulé (≈ 21 minutes)
 
 | Diapos | Durée | Message à faire passer |
 |---|---|---|
@@ -25,8 +25,8 @@ Durée de la soutenance : 30 minutes. Le minutage ci-dessous laisse environ 10 m
 | 9 | 1:30 | Les alternatives : surtout pourquoi les gens y restent. Finir sur la question centrale. |
 | 10–12 | 4:00 | Faisabilité : faisable techniquement si le MVP reste centré ; la réglementation va dans notre sens (DSA art. 27) ; sans publicité, tout dépend de l'adoption. |
 | 13 | 1:30 | L'hypothèse la plus risquée et le plan pour la tester, avec les critères de décision fixés à l'avance. |
-| 14–15 | 1:30 | Feuille de route et profils recherchés. |
-| 16 | 2:00 | Présentation de chaque fondateur en tant que Free Agent. |
+| 14–15 | 1:30 | Feuille de route et profils recherchés : quatre places, surtout design et interfaces. |
+| 16 | 3:00 | Présentation des trois fondateurs en tant que Free Agents, une minute chacun. |
 | 17 | 0:30 | Conclure, ouvrir aux questions. |
 
 ## Questions probables
@@ -36,3 +36,4 @@ Durée de la soutenance : 30 minutes. Le minutage ci-dessous laisse environ 10 m
 - **« Comment vous financez-vous sans publicité ? »** Abonnement de soutien sans fonctionnalité réservée, dons, subventions. Au scénario de 50 000 actifs, l'exploitation est couverte ; une équipe salariée ne l'est pas. Le dire franchement.
 - **« Et la modération ? »** Obligation DSA, premier poste de coût qui grandit avec l'audience ; premier niveau assuré par les animateurs, responsabilité légale conservée par Grimoire.
 - **« Les jeux, ce n'est pas une dispersion ? »** Hors MVP. Ils prolongent le réseau, ils ne sont jamais nécessaires pour l'utiliser.
+- **« Trois fondateurs orientés infra : qui fait le produit ? »** Nous portons le rôle de Product Owner et la découverte terrain ; c'est pour cela que le premier profil recherché est un product designer.
