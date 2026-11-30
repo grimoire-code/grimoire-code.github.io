@@ -1,0 +1,9 @@
+#!/bin/sh
+# Retire des messages de commit les signatures et mentions d'outils d'IA
+# (Claude, Codex, Copilot, ChatGPT, Gemini…), quel que soit l'outil qui commite.
+msg="$1"
+tmp="$(mktemp)"
+grep -viE '^(co-authored-by:.*(claude|anthropic|codex|openai|copilot|chatgpt|gpt|gemini|cursor|noreply@github\.com.*copilot)|.*generated (with|by) .*(claude|codex|copilot|chatgpt|ai)|🤖)' "$msg" > "$tmp" || true
+# supprime les lignes vides en fin de message
+awk '{ lines[NR] = $0 } END { n = NR; while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--; for (i = 1; i <= n; i++) print lines[i] }' "$tmp" > "$msg"
+rm -f "$tmp"

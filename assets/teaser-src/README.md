@@ -1,0 +1,49 @@
+# Sources du teaser et du mini-jeu
+
+Tout ce qu'il faut pour régénérer [`assets/teaser.mp4`](../teaser.mp4) (1 min 24, 1080p, 30 i/s) et pour faire tourner la scène de jeu « Les Archives ». Ce n'est pas du code produit : ce sont des supports de présentation, au même titre que la maquette.
+
+## Contenu
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Le teaser, animé avec la Web Animations API. Toutes les animations sont en pause et pilotées par `window.seek(t)`, ce qui rend chaque image déterministe. |
+| `game.js` | Le rendu du jeu (canvas 2D, vue isométrique, éclairage, HUD). `GrimoireGame.create(canvas, { layout, script, dpr }).draw(t)` dessine l'image au temps `t`. |
+| `demo.html` | Le jeu en temps réel dans le navigateur, avec les trois scripts. |
+| `blank.html` | Page vide qui charge `game.js`, utilisée par `tools/gamestill.mjs`. |
+| `assets/` | Captures de la maquette utilisées par le teaser (fil, intentions, routines, algorithme, réglages, messages). |
+| `tools/` | Pilote Chrome sans dépendance (`cdp.mjs`), rendu image par image (`frames.mjs`), musique procédurale (`music.py`), image fixe du jeu (`gamestill.mjs`), impression PDF (`print.mjs`). |
+
+Le jeu accepte trois mises en page (`full`, `panel`, `cine`) et quatre scripts :
+
+- `lose` : ouverture du teaser, la partie est perdue quand le message arrive ;
+- `win` : la partie se met en pause pendant la réponse, puis le Gardien tombe ;
+- `cine` : exploration sans combat, pour les images fixes ;
+- `live` : boucle sans fin, une salle toutes les 8,4 s, utilisée dans le panneau Jeu de la [maquette interactive](https://claude.ai/artifact/XsV6P2SCSiTXQKNwCza4bh). L'appelant tient l'horloge : mettre en pause revient à ne plus avancer `t`.
+
+## Voir sans rien installer
+
+Ouvrir `index.html?play` dans Chrome lit le teaser en temps réel (sans le son). Ouvrir `demo.html` montre le jeu.
+
+## Régénérer la vidéo
+
+Prérequis : Google Chrome, Node.js 22 ou plus, Python 3 avec NumPy, ffmpeg.
+
+```sh
+cd assets/teaser-src
+node tools/frames.mjs "file://$PWD/index.html" /tmp/grimoire-frames 30   # environ 2 500 images
+python3 tools/music.py /tmp/grimoire-music.wav
+ffmpeg -y -framerate 30 -i /tmp/grimoire-frames/f-%05d.jpg -i /tmp/grimoire-music.wav \
+  -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart \
+  -af volume=3dB -c:a aac -b:a 192k -shortest ../teaser.mp4
+```
+
+Pour prévisualiser quelques instants seulement : `node tools/frames.mjs "file://$PWD/index.html" /tmp/apercu 30 3.1,52.5,55.2`.
+
+L'affiche du site se tire de la vidéo : `ffmpeg -y -ss 19.6 -i ../teaser.mp4 -frames:v 1 -vf scale=1280:-1 -q:v 4 ../../site/img/teaser-poster.jpg`.
+
+## Modifier
+
+- **Un texte ou un timing :** les scènes sont décrites en haut du script de `index.html` ; chaque élément a ses images clés en secondes.
+- **Le jeu :** les scripts sont dans `makeScript()` en tête de `game.js` (ennemis, sorts, coups reçus, instants de pause, de butin et d'étage). Après une modification, reporter `game.js` dans les artboards `Main.dc.html` et `Desktop.dc.html` de la maquette, où il est intégré tel quel.
+- **La musique :** les notes et les bruitages sont posés à la main dans `tools/music.py`, calés sur les mêmes instants que le teaser.
+- **Les captures :** elles viennent de la maquette interactive ; les remplacer garde les mêmes noms de fichiers.

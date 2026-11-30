@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grimoire — teaser</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #121212; }
+body { font-family: Inter, sans-serif; color: #F4F4F0; }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.hl { background: #F2E35B; color: #121212; padding: 0 .12em; }
+.glow { position: absolute; left: 560px; top: 520px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; opacity: 0; }
+#glowWarm { background: radial-gradient(closest-side, rgba(255,140,50,0.16), rgba(255,140,50,0)); }
+#glowCool { background: radial-gradient(closest-side, rgba(90,140,255,0.13), rgba(90,140,255,0)); }
+#glowY { background: radial-gradient(closest-side, rgba(242,227,91,0.09), rgba(242,227,91,0)); }
+
+#cam { position: absolute; inset: 0; perspective: 1800px; }
+#tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 560px 520px; }
+#phone { position: absolute; left: 330px; top: 70px; width: 414px; height: 868px; transform-origin: 0 0; transform: scale(1.08); opacity: 0; }
+.frame { position: absolute; inset: 0; border-radius: 56px; background: #050505; border: 1.5px solid #34342F; box-shadow: 0 40px 110px rgba(0,0,0,.6); }
+.screen { position: absolute; left: 12px; top: 12px; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: #121212; }
+.screen img.s { position: absolute; left: 0; top: 0; width: 390px; height: 844px; opacity: 0; }
+.screen canvas { position: absolute; left: 0; opacity: 0; }
+.feedwin { position: absolute; left: 0; top: 160px; width: 390px; height: 684px; overflow: hidden; opacity: 0; }
+.feedwin img { position: absolute; left: 0; top: 0; width: 390px; }
+.toast { position: absolute; left: 10px; right: 10px; top: 10px; padding: 12px 14px; border-radius: 18px; background: #F4F4F0; color: #121212; box-shadow: 0 12px 30px rgba(0,0,0,.45); opacity: 0; z-index: 3; }
+.toast .who { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55554F; }
+.toast .msg { font-size: 15px; font-weight: 600; margin-top: 3px; }
+.ring { position: absolute; left: 3px; right: 3px; top: 528px; bottom: 3px; border: 3px solid #F2E35B; border-radius: 6px 6px 42px 42px; opacity: 0; z-index: 2; }
+
+.cap { position: absolute; left: 980px; top: 0; bottom: 0; width: 800px; display: flex; flex-direction: column; justify-content: center; gap: 22px; opacity: 0; }
+.time { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px; color: #F2E35B; letter-spacing: .02em; }
+.line { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 50px; line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance; }
+.sub { font-size: 28px; line-height: 1.45; color: #B8B8B1; max-width: 700px; }
+.r { will-change: clip-path, transform; }
+
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.logo { display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+.logo .b { display: inline-block; }
+.logo .g { display: inline-block; background: #F2E35B; color: #121212; padding: 0 .08em; margin: 0 .04em; line-height: 1.05; }
+.logo .w { display: inline-block; overflow: hidden; white-space: nowrap; }
+.left { position: absolute; left: 240px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.big { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 76px; letter-spacing: -0.03em; line-height: 1.1; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow" id="glowWarm"></div>
+  <div class="glow" id="glowCool"></div>
+  <div class="glow" id="glowY"></div>
+
+  <div id="cam"><div id="tilt">
+    <div id="phone">
+      <div class="frame"></div>
+      <div class="screen">
+        <canvas id="gA" width="780" height="1688" style="top: 0; width: 390px; height: 844px;"></canvas>
+        <div class="toast" id="toast1"><div class="who">Inès · Club Jeux</div><div class="msg">Tu viens au tournoi vendredi ?</div></div>
+
+        <img class="s" id="fhead" src="assets/feed-head.jpg" alt="" style="height: 160px;">
+        <div class="feedwin" id="feedwin"><img id="strip" src="assets/feed-strip.jpg" alt=""></div>
+
+        <div id="typing"></div>
+        <img class="s" id="rules" src="assets/int-rules.jpg" alt="">
+        <img class="s" id="prev" src="assets/int-preview-posts.jpg" alt="">
+
+        <img class="s" id="rout" src="assets/rout-default.jpg" alt="">
+        <img class="s" id="detente" src="assets/detente-simple.jpg" alt="">
+
+        <img class="s" id="gm0" src="assets/gm-0.jpg" alt="">
+        <img class="s" id="gm1" src="assets/gm-t1.jpg" alt="">
+        <img class="s" id="gm2" src="assets/gm-t2.jpg" alt="">
+        <img class="s" id="gm3" src="assets/gm-t3.jpg" alt="">
+        <img class="s" id="gm4" src="assets/gm-sent.jpg" alt="">
+        <canvas id="gF" width="780" height="628" style="top: 530px; width: 390px; height: 314px;"></canvas>
+        <div class="toast" id="toast2"><div class="who">Inès · Club Jeux</div><div class="msg">Tu viens au tournoi vendredi ?</div></div>
+        <div class="ring" id="ring"></div>
+
+        <img class="s" id="algo" src="assets/algo-default.jpg" alt="">
+        <img class="s" id="setd" src="assets/set-dark.jpg" alt="">
+        <img class="s" id="setp" src="assets/set-paper.jpg" alt="">
+        <img class="s" id="setc" src="assets/set-contrast.jpg" alt="">
+      </div>
+    </div>
+  </div></div>
+
+  <div class="cap" id="c1"><div class="time r">22 h 14</div><div class="line r">Un message arrive en pleine partie.</div></div>
+  <div class="cap" id="c2"><div class="time r">22 h 15</div><div class="line r">Pour répondre, il faut changer d’application.</div></div>
+  <div class="cap" id="c3"><div class="time r">8 h 30</div><div class="line r">Une heure à trier son fil.</div><div class="sub r">Pour une veille déjà dépassée le lendemain.</div></div>
+
+  <div class="center" id="title" style="opacity: 0;">
+    <div class="logo" style="font-size: 130px;"><span class="b" id="tb1">[</span><span class="g" id="tg">g</span><span class="b" id="tb2">]</span><span class="w" id="tw" style="margin-left: 34px;">grimoire</span></div>
+    <div id="tsub" style="margin-top: 40px; font-size: 34px; color: #C9C9C2;">Le réseau social qui s’adapte à toi, et non l’inverse.</div>
+  </div>
+
+  <div class="cap" id="c4"><div class="line r">Écris ce que tu veux voir.</div><div class="sub r">Avec tes mots, pas avec des réglages.</div></div>
+  <div class="cap" id="c5"><div class="line r">Grimoire en fait des règles que tu peux lire.</div><div class="sub r">Tu gardes, tu retires, tu choisis l’ordre.</div></div>
+  <div class="cap" id="c6"><div class="line r">Chaque contenu dit pourquoi il est là.</div></div>
+  <div class="cap" id="c7"><div class="time r">14 h 20</div><div class="line r">Ton fil suit ta journée.</div><div class="sub r">Veille en journée, club le soir, détente ensuite.</div></div>
+  <div class="cap" id="c8"><div class="time r">20 h 00</div><div class="line r">Le soir, il passe en détente. Tout seul.</div></div>
+  <div class="cap" id="c9"><div class="time r">22 h 14</div><div class="line r">Le même message.</div></div>
+  <div class="cap" id="c10"><div class="line r">Dans Grimoire, la partie t’attend.</div><div class="sub r">Le mini-jeu intégré se met en pause pendant que tu réponds.</div></div>
+  <div class="cap" id="c10b"><div class="time r">22 h 16</div><div class="line r">Et tu reprends là où tu en étais.</div><div class="sub r">Dual View : la conversation en haut, le jeu en bas.</div></div>
+  <div class="cap" id="c11"><div class="line r">Ton algorithme tient en une phrase.</div><div class="sub r">Et tu peux essayer celui des autres.</div></div>
+  <div class="cap" id="c12"><div class="line r">Ton interface. Tes données.</div><div class="sub r">Thèmes, export complet, aucune publicité ciblée.</div></div>
+
+  <div class="left" id="vals" style="opacity: 0;">
+    <div class="big r">Open source.</div>
+    <div class="big r">Sans publicité ciblée.</div>
+    <div class="big r"><span class="hl">Tes données</span>, exportables.</div>
+  </div>
+
+  <div class="left" id="join" style="opacity: 0;">
+    <div class="time r">Phase 2 · Mercato</div>
+    <div class="big r">Trois fondateurs.<br>Quatre places.</div>
+    <div class="sub r" style="font-size: 34px; color: #C9C9C2;">Design · Front-end · Mobile · Back-end</div>
+    <div class="line r" style="font-size: 40px; margin-top: 12px;"><span class="hl">Construis-le avec nous.</span></div>
+  </div>
+
+  <div class="center" id="end" style="opacity: 0;">
+    <div class="logo" style="font-size: 150px;"><span class="b">[</span><span class="g">g</span><span class="b">]</span><span style="margin-left: 38px;">grimoire</span></div>
+    <div class="mono" id="eline" style="margin-top: 46px; font-size: 32px; color: #C9C9C2;">Your network. Your rules. Your experience.</div>
+    <div class="mono" id="esub" style="margin-top: 26px; font-size: 20px; color: #8A8A84; letter-spacing: .08em; text-transform: uppercase;">Projet de fin d’études · Epitech</div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+<script>
+const DURATION = 84;
+const OUT = 'cubic-bezier(.16,1,.3,1)';
+const INOUT = 'cubic-bezier(.65,0,.35,1)';
+const SOFT = 'cubic-bezier(.45,0,.25,1)';
+const $ = (id) => document.getElementById(id);
+function T(el, frames) {
+  const t0 = frames[0][0], t1 = frames[frames.length - 1][0], span = Math.max(t1 - t0, 0.001);
+  el.animate(frames.map(([t, css]) => ({ easing: INOUT, ...css, offset: (t - t0) / span })), { delay: t0 * 1000, duration: span * 1000, fill: 'both' });
+}
+const show = (el, a, b, fi = 0.4, fo = 0.4) => T(el, [[a - fi, { opacity: 0 }], [a, { opacity: 1 }], [b, { opacity: 1 }], [b + fo, { opacity: 0 }]]);
+const cut = (el, a, b) => T(el, [[a, { opacity: 0, easing: 'steps(1, end)' }], [a + 0.001, { opacity: 1, easing: 'steps(1, end)' }], [b, { opacity: 1, easing: 'steps(1, end)' }], [b + 0.001, { opacity: 0 }]]);
+// masked line reveal for every .r child, then a soft exit
+function reveal(container, a, b, stagger = 0.09) {
+  T(container, [[a - 0.01, { opacity: 0, easing: 'steps(1, end)' }], [a, { opacity: 1 }], [b, { opacity: 1, transform: 'translateY(0)' }], [b + 0.45, { opacity: 0, transform: 'translateY(-14px)' }]]);
+  container.querySelectorAll('.r').forEach((el, i) => T(el, [
+    [a + i * stagger, { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(26px)', easing: OUT }],
+    [a + i * stagger + 0.75, { clipPath: 'inset(-10% 0 -10% 0)', transform: 'translateY(0)' }]
+  ]));
+}
+const C = (id, a, b) => reveal($(id), a, b);
+function push(el, a, b, fo = 0.3) {
+  T(el, [[a, { opacity: 1, transform: 'translateX(100%)', easing: 'cubic-bezier(.2,.8,.2,1)' }], [a + 0.5, { opacity: 1, transform: 'translateX(0)' }], [b, { opacity: 1, transform: 'translateX(0)' }], [b + fo, { opacity: 0, transform: 'translateX(0)' }]]);
+}
+
+// ---------- camera: slow 3D drift + punctual zooms ----------
+{
+  const fr = [];
+  for (let t = 0; t <= DURATION; t += 3) fr.push([t, { transform: `rotateY(${(Math.sin(t * 0.37) * 5).toFixed(2)}deg) rotateX(${(Math.cos(t * 0.29) * 2.2).toFixed(2)}deg) translateY(${(Math.sin(t * 0.5) * 6).toFixed(1)}px)`, easing: SOFT }]);
+  T($('tilt'), fr);
+}
+const Z = (s, ox, oy) => ({ transform: `scale(${s})`, transformOrigin: `${ox}px ${oy}px` });
+T($('cam'), [
+  [0.4, { ...Z(1.14, 560, 560), easing: SOFT }], [5.2, Z(1.0, 560, 560)],
+  [33.0, { ...Z(1.0, 554, 330), easing: SOFT }], [33.8, Z(1.45, 554, 330)], [35.6, { ...Z(1.45, 554, 330), easing: SOFT }], [36.4, Z(1.0, 554, 330)],
+  [54.4, { ...Z(1.0, 554, 800), easing: SOFT }], [55.2, Z(1.34, 554, 800)], [57.8, { ...Z(1.34, 554, 800), easing: SOFT }], [58.6, Z(1.0, 554, 800)],
+  [60.6, { ...Z(1.0, 554, 215), easing: SOFT }], [61.4, Z(1.42, 554, 215)], [62.8, { ...Z(1.42, 554, 215), easing: SOFT }], [63.5, Z(1.0, 554, 215)],
+  [84, Z(1.0, 554, 215)]
+]);
+// ambient glow follows the mood of each scene
+show($('glowWarm'), 1.0, 8.6, 1.0, 0.8); show($('glowWarm'), 47.0, 59.4, 1.0, 0.8);
+show($('glowCool'), 10.0, 16.4, 0.8, 0.8);
+show($('glowY'), 23.0, 45.8, 1.0, 1.0); show($('glowY'), 60.2, 67.6, 0.8, 0.8);
+
+// phone presence (hidden for title, values, join, end)
+T($('phone'), [
+  [0.3, { opacity: 0, transform: 'scale(1.08) translateY(40px)', easing: OUT }], [1.3, { opacity: 1, transform: 'scale(1.08) translateY(0)' }],
+  [16.6, { opacity: 1, transform: 'scale(1.08) translateY(0)', easing: 'cubic-bezier(.5,0,.75,0)' }], [17.2, { opacity: 0, transform: 'scale(1.08) translateY(-30px)' }],
+  [21.5, { opacity: 0, transform: 'scale(1.08) translateY(50px)', easing: OUT }], [22.4, { opacity: 1, transform: 'scale(1.08) translateY(0)' }],
+  [67.6, { opacity: 1, transform: 'scale(1.08) translateY(0)', easing: 'cubic-bezier(.5,0,.75,0)' }], [68.2, { opacity: 0, transform: 'scale(1.08) translateY(-30px)' }]
+]);
+
+// A · the lost game (live canvas)
+show($('gA'), 0.4, 8.8, 0.01, 0.4);
+T($('toast1'), [[2.6, { opacity: 0, transform: 'translateY(-90px)', easing: 'cubic-bezier(.2,.9,.25,1.15)' }], [3.1, { opacity: 1, transform: 'translateY(0)' }], [4.6, { opacity: 1, transform: 'translateY(0)', easing: INOUT }], [4.9, { opacity: 0, transform: 'translateY(-90px)' }]]);
+C('c1', 1.5, 4.6);
+C('c2', 5.4, 8.4);
+
+// B · the morning feed
+show($('fhead'), 9.6, 16.6, 0.5, 0.5);
+show($('feedwin'), 9.6, 16.6, 0.5, 0.5);
+T($('strip'), [[10.2, { transform: 'translateY(0)', filter: 'blur(0px)', easing: SOFT }], [11.4, { filter: 'blur(1.6px)' }], [15.2, { filter: 'blur(1.6px)' }], [16.4, { transform: 'translateY(-1430px)', filter: 'blur(0px)' }]]);
+C('c3', 9.8, 16.2);
+
+// C · title
+T($('title'), [[17.3, { opacity: 1 }], [21.0, { opacity: 1, transform: 'scale(1)' }], [21.5, { opacity: 0, transform: 'scale(0.985)' }]]);
+T($('tb1'), [[17.3, { transform: 'translateX(90px)', opacity: 0, easing: OUT }], [18.2, { transform: 'translateX(0)', opacity: 1 }]]);
+T($('tb2'), [[17.3, { transform: 'translateX(-90px)', opacity: 0, easing: OUT }], [18.2, { transform: 'translateX(0)', opacity: 1 }]]);
+T($('tg'), [[17.5, { transform: 'scale(0.2) rotate(-12deg)', opacity: 0, easing: 'cubic-bezier(.3,1.6,.5,1)' }], [18.2, { transform: 'scale(1) rotate(0)', opacity: 1 }]]);
+T($('tw'), [[18.0, { clipPath: 'inset(0 100% 0 0)', easing: OUT }], [18.9, { clipPath: 'inset(0 0% 0 0)' }]]);
+T($('tsub'), [[18.6, { opacity: 0, transform: 'translateY(16px)', easing: OUT }], [19.4, { opacity: 1, transform: 'translateY(0)' }]]);
+
+// D · intentions: typing frames, then rules, then preview
+const typing = $('typing');
+const N = 33, tStart = 22.6, step = 0.13;
+for (let i = 0; i < N; i++) {
+  const img = document.createElement('img');
+  img.className = 's'; img.src = 'assets/int-type-' + String(i).padStart(2, '0') + '.jpg'; img.alt = '';
+  typing.appendChild(img);
+  const a = tStart + i * step, b = i === N - 1 ? 27.9 : tStart + (i + 1) * step;
+  if (i === 0) T(img, [[21.4, { opacity: 0 }], [21.8, { opacity: 1 }], [b, { opacity: 1, easing: 'steps(1, end)' }], [b + 0.001, { opacity: 0 }]]);
+  else if (i === N - 1) T(img, [[a, { opacity: 0, easing: 'steps(1, end)' }], [a + 0.001, { opacity: 1 }], [b, { opacity: 1 }], [b + 0.5, { opacity: 0 }]]);
+  else cut(img, a, b);
+}
+push($('rules'), 27.8, 31.9);
+push($('prev'), 31.8, 36.6, 0.5);
+C('c4', 22.8, 27.3);
+C('c5', 28.2, 31.5);
+C('c6', 32.4, 36.3);
+
+// E · routines then evening détente
+T($('rout'), [[36.6, { opacity: 0, transform: 'translateY(24px)', easing: OUT }], [37.2, { opacity: 1, transform: 'translateY(0)' }], [41.0, { opacity: 1, transform: 'translateY(0)' }], [41.7, { opacity: 0, transform: 'translateY(0)' }]]);
+T($('detente'), [[41.0, { opacity: 0, transform: 'scale(1.06)', easing: OUT }], [41.8, { opacity: 1, transform: 'scale(1)' }], [46.0, { opacity: 1, transform: 'scale(1.03)' }], [46.5, { opacity: 0, transform: 'scale(1.03)' }]]);
+C('c7', 37.2, 40.8);
+C('c8', 41.6, 45.8);
+
+// F · same evening, Dual View: the integrated game pauses while you answer
+T($('gm0'), [[46.2, { opacity: 0 }], [46.8, { opacity: 1 }], [49.6, { opacity: 1, easing: 'steps(1, end)' }], [49.601, { opacity: 0 }]]);
+cut($('gm1'), 49.6, 50.1); cut($('gm2'), 50.1, 50.6); cut($('gm3'), 50.6, 51.3);
+T($('gm4'), [[51.3, { opacity: 0, easing: 'steps(1, end)' }], [51.301, { opacity: 1 }], [59.4, { opacity: 1 }], [59.9, { opacity: 0 }]]);
+show($('gF'), 46.8, 59.4, 0.6, 0.5);
+T($('toast2'), [[47.2, { opacity: 0, transform: 'translateY(-90px)', easing: 'cubic-bezier(.2,.9,.25,1.15)' }], [47.7, { opacity: 1, transform: 'translateY(0)' }], [48.9, { opacity: 1, transform: 'translateY(0)', easing: INOUT }], [49.2, { opacity: 0, transform: 'translateY(-90px)' }]]);
+T($('ring'), [[51.7, { opacity: 0, transform: 'scale(1.03)', easing: OUT }], [52.2, { opacity: 1, transform: 'scale(1)' }], [58.8, { opacity: 1, transform: 'scale(1)' }], [59.3, { opacity: 0, transform: 'scale(1)' }]]);
+C('c9', 46.8, 48.3);
+C('c10', 48.6, 51.7);
+C('c10b', 52.1, 59.2);
+
+// G · algorithm, then appearance and data
+T($('algo'), [[59.6, { opacity: 0, transform: 'translateY(24px)', easing: OUT }], [60.2, { opacity: 1, transform: 'translateY(0)' }], [63.4, { opacity: 1, transform: 'translateY(0)' }], [63.8, { opacity: 0, transform: 'translateY(0)' }]]);
+T($('setd'), [[63.4, { opacity: 0 }], [63.8, { opacity: 1 }], [65.0, { opacity: 1 }], [65.35, { opacity: 0 }]]);
+T($('setp'), [[65.0, { opacity: 0 }], [65.35, { opacity: 1 }], [66.3, { opacity: 1 }], [66.65, { opacity: 0 }]]);
+T($('setc'), [[66.3, { opacity: 0 }], [66.65, { opacity: 1 }], [67.6, { opacity: 1 }], [68.0, { opacity: 0 }]]);
+C('c11', 60.3, 63.2);
+C('c12', 63.9, 67.4);
+
+// H · values, I · join
+reveal($('vals'), 68.5, 73.6, 0.55);
+reveal($('join'), 74.3, 79.4, 0.45);
+// end card
+T($('end'), [[80.0, { opacity: 0, transform: 'scale(1.04)', easing: OUT }], [81.0, { opacity: 1, transform: 'scale(1)' }], [83.2, { opacity: 1, transform: 'scale(1)' }], [84.0, { opacity: 0, transform: 'scale(1)' }]]);
+T($('eline'), [[80.6, { opacity: 0, transform: 'translateY(14px)', easing: OUT }], [81.4, { opacity: 1, transform: 'translateY(0)' }]]);
+T($('esub'), [[81.0, { opacity: 0 }], [81.8, { opacity: 1 }]]);
+
+const anims = document.getAnimations();
+anims.forEach((a) => a.pause());
+let gA = null, gF = null;
+window.DURATION = DURATION;
+window.seek = (t) => new Promise((r) => {
+  anims.forEach((a) => { a.currentTime = t * 1000; });
+  if (t >= 0.2 && t <= 9.4) gA.draw(Math.max(0, t - 0.4));
+  if (t >= 46.0 && t <= 60.0) gF.draw(Math.max(0, t - 46.2));
+  requestAnimationFrame(() => requestAnimationFrame(r));
+});
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all(['700 12px Cinzel', '900 12px Inter', '800 12px Inter', '500 12px "JetBrains Mono"', '600 12px Inter'].map((f) => document.fonts.load(f)));
+  await Promise.all([...document.images].map((i) => (i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))));
+  gA = GrimoireGame.create($('gA'), { layout: 'full', script: 'lose', dpr: 2 });
+  gF = GrimoireGame.create($('gF'), { layout: 'panel', script: 'win', dpr: 2 });
+})();
+// index.html?play : real-time preview in a browser (no sound), scaled to the window
+if (new URLSearchParams(location.search).has('play')) {
+  window.ready.then(() => {
+    const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.body.style.transformOrigin = '0 0'; document.body.style.transform = `scale(${k})`; document.documentElement.style.overflow = 'hidden'; };
+    fit(); addEventListener('resize', fit);
+    const t0 = performance.now();
+    const loop = () => { window.seek(((performance.now() - t0) / 1000) % DURATION); };
+    setInterval(loop, 1000 / 30);
+  });
+}
+</script>
+</body>
+</html>
