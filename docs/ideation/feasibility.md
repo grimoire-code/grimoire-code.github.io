@@ -73,7 +73,13 @@ Aucun matériel spécifique. Le Dual View sur mobile est la contrainte la plus f
 
 **Données sensibles (art. 9) :** l'appartenance à certaines communautés (religion, santé, orientation sexuelle, opinions politiques) peut révéler des données sensibles, même si Grimoire ne les demande pas. *Conséquences :* ne pas exploiter ces appartenances pour la recommandation sans consentement explicite, et ne pas les rendre publiques par défaut.
 
-**Mineurs :** la cible étudiante est majeure, mais l'ambition grand public inclut des adolescents. En France, un mineur ne peut consentir seul au traitement de ses données qu'à partir de 15 ans (loi Informatique et Libertés, art. 45). La loi du 7 juillet 2023 sur la « majorité numérique » prévoit une vérification de l'âge et un accord parental en dessous de 15 ans ; son entrée en application reste *à vérifier*. *Conséquence :* inscription réservée aux 15 ans et plus au lancement.
+**Mineurs :** la cible étudiante est majeure, mais l'ambition grand public inclut des adolescents. En France, un mineur ne peut consentir seul au traitement de ses données qu'à partir de 15 ans (loi Informatique et Libertés, art. 45). Le cadre bouge vite :
+
+- La loi du 7 juillet 2023 sur la « majorité numérique » prévoyait une vérification de l'âge et un accord parental en dessous de 15 ans ; son entrée en application reste *à vérifier*.
+- Une loi interdisant les réseaux sociaux aux moins de 15 ans a été adoptée définitivement le 21 juillet 2026. Elle devait s'appliquer au 1er septembre 2026 pour les nouveaux comptes et au 1er janvier 2027 pour les comptes existants, avec une vérification de l'âge.
+- Le Conseil constitutionnel a censuré son article 1er, c'est-à-dire l'interdiction elle-même, le 14 août 2026 (décision n° 2026-911 DC). Motifs : une interdiction générale, sans tenir compte de la situation du mineur ni des risques propres à chaque service, et une preuve de l'âge imposée à tous les utilisateurs, majeurs compris, sans garanties pour la vie privée. Un nouveau texte est annoncé pour le printemps 2027.
+
+*Conséquence :* inscription réservée aux 15 ans et plus au lancement, avec une étape de vérification de l'âge prévue dès la conception et respectueuse de la vie privée (prestataire tiers ou solution publique, sans conserver de pièce d'identité). Son coût est chiffré en section 3.2 ; le texte de remplacement est à suivre avant tout lancement.
 
 **Droits des personnes :** accès, rectification, effacement, opposition au profilage (art. 21) et portabilité (art. 20). L'export des données, promis par le projet, répond directement à l'article 20.
 
@@ -139,6 +145,7 @@ Les prix unitaires retenus sont ceux couramment pratiqués par les hébergeurs e
 | Juridique (conditions générales, RGPD, conseil) | 2 000 à 5 000 € une fois | 300 à 800 € | Rédaction initiale, puis DPO ou conseil externalisé |
 | Comptes développeur, domaine, e-mail | moins de 20 € | 50 à 150 € | Apple : 99 $ par an ; Google : 25 $ une fois |
 | **Total hors salaires** | **environ 100 à 250 € par mois** | **environ 3 500 à 9 000 € par mois** | |
+| Vérification de l'âge, si une obligation est rétablie | 0 à 50 € | 300 à 3 000 € | Prestataire tiers, 0,10 à 0,50 € par vérification *à vérifier*, sur 3 000 à 6 000 nouveaux comptes par mois au scénario cible ; plus un rattrapage ponctuel des comptes existants. Non inclus dans le total tant que le cadre n'est pas fixé |
 
 **Le vrai coût est l'équipe.** Après l'école, sept personnes salariées représenteraient de l'ordre de 30 000 à 40 000 € par mois, charges comprises. Aucun des scénarios ci-dessus ne le finance.
 
@@ -203,6 +210,7 @@ Une difficulté technique (le Dual View sur mobile) ou juridique (les mineurs) p
 - [Cadrage synthétique](framing.md) et [cadrage détaillé](One_Pager.md)
 - [Observation 00 — Vécu d'un fondateur](field-evidence/00-observation-fondateur.md)
 - Règlement (UE) 2016/679 (RGPD) ; loi n° 78-17 Informatique et Libertés ; loi n° 2023-566 du 7 juillet 2023 (majorité numérique)
+- Conseil constitutionnel, [décision n° 2026-911 DC du 14 août 2026](https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2026-911-dc-du-14-aout-2026-communique-de-presse) (censure de l'interdiction des réseaux sociaux aux moins de 15 ans adoptée le 21 juillet 2026)
 - Règlement (UE) 2022/2065 (DSA) ; règlement (UE) 2021/784 (contenus terroristes en ligne)
 - Directive (UE) 2019/790 (droit d'auteur dans le marché unique numérique)
 - Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)
