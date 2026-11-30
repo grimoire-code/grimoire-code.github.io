@@ -6,6 +6,9 @@ on:
     paths:
       - "site/**"
       - "assets/**"
+      - "presentations/**"
+      - "**/*.md"
+      - ".github/scripts/build-docs.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -25,9 +28,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assembler le site
         run: |
-          mkdir -p _site/assets
+          mkdir -p _site/assets _site/presentations
           cp -r site/. _site/
           cp -r assets/branding assets/prototype assets/teaser.mp4 _site/assets/
+          cp presentations/pitch-t7.pdf _site/presentations/
+      - name: Publier les documents Markdown
+        run: |
+          python3 -m pip install --quiet --user "markdown==3.10.2"
+          python3 .github/scripts/build-docs.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -35,6 +35,13 @@ section.light .kicker { color: var(--graphite); }
 section.light .lead { color: #2A2A28; }
 section.light a { color: var(--noir); }
 
+.docs a.card { text-decoration: none; color: inherit; display: block; }
+section.light .docs .card { background: #fff; border-color: #DDDDD6; }
+section.light .docs .card p { color: #3A3A37; }
+section.light .docs a.card:hover { border-color: var(--noir); }
+.btn.dark { border-color: var(--noir); color: var(--noir); }
+.btn.dark:hover { background: var(--noir); color: var(--papier); }
+
 /* nav */
 header.nav { position: sticky; top: 0; z-index: 10; background: rgba(18,18,18,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
@@ -134,6 +141,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         <li><a href="#terrain">Le terrain</a></li>
         <li><a href="#vision">La vision</a></li>
         <li><a href="#faisabilite">Faisabilité</a></li>
+        <li><a href="documents/index.html">Documents</a></li>
         <li><a href="#rejoindre">Nous rejoindre</a></li>
       </ul>
     </nav>
@@ -285,6 +293,21 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
       <div class="card"><span class="pill">Janvier 2027</span><h3>Un test sans code</h3><p>Quatre semaines d’annonces centralisées avec quelques clubs volontaires, à côté de leur Discord.</p></div>
       <div class="card"><span class="pill">Critères fixés d’avance</span><h3>Continuer ou recentrer</h3><p>Si les animateurs ne s’en emparent pas, nous recentrons Grimoire sur le membre plutôt que de défendre une idée invalidée.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="dossier" class="light">
+  <div class="wrap">
+    <p class="kicker">Le dossier</p>
+    <h2>Tout est consultable, <span class="hl">tel qu’il est versionné</span>.</h2>
+    <p class="lead" style="margin-top:20px">Cadrage, faisabilité, preuves terrain, fiches de poste, notes de soutenance : chaque document du dépôt est publié ici et mis à jour à chaque modification.</p>
+    <div class="grid docs">
+      <a class="card" href="documents/ideation/framing.html"><h3>Cadrage</h3><p>Problème, personas, proposition de valeur, alternatives.</p></a>
+      <a class="card" href="documents/ideation/feasibility.html"><h3>Faisabilité</h3><p>Technique, juridique, économique, et l’hypothèse la plus risquée.</p></a>
+      <a class="card" href="documents/ideation/field-evidence/README.html"><h3>Preuves terrain</h3><p>Méthode d’entretien, état des hypothèses, fiches anonymisées.</p></a>
+      <a class="card" href="documents/recruitment/job-descriptions/README.html"><h3>Fiches de poste</h3><p>L’équipe fondatrice et les cinq profils ouverts au Mercato.</p></a>
+    </div>
+    <p style="margin-top:28px"><a class="btn dark" href="documents/index.html">Voir tous les documents</a> <a class="btn dark" href="presentations/pitch-t7.pdf" style="margin-left:8px">Support de soutenance (PDF)</a></p>
   </div>
 </section>
 
